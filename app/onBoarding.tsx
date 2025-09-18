@@ -100,7 +100,7 @@ const OnBoarding = () => {
       });
     } else {
       dispatch(userSurveySave(true));
-      router.replace("/authFlow/signin");
+      router.replace("/authFlow/languages");
     }
   }, [indicator, onboardingArray.length, dispatch, router, listRef]);
 

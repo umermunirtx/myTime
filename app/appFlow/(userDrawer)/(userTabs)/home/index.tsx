@@ -43,10 +43,7 @@ const Home = () => {
         }}
       />
       <MainWrapper
-        containerStyle={{
-          borderTopEndRadius: wp(0),
-          borderTopStartRadius: wp(0),
-        }}
+        border={false}
         colors={colors}
         showButton={false}
       ></MainWrapper>

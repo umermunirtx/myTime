@@ -38,6 +38,13 @@ const appImages = {
   address: require("../../assets/images/address.png"),
   customerSupportIcon: require("../../assets/images/customerSupportIcon.png"),
   favouritesIcon: require("../../assets/images/favouritesIcon.png"),
+  location: require("../../assets/images/location.png"),
+  map: require("../../assets/images/map.png"),
+  timer: require("../../assets/images/timer.png"),
+  bank: require("../../assets/images/bank.png"),
+  hospital: require("../../assets/images/hospital.png"),
+  heart: require("../../assets/images/heart.png"),
+  send: require("../../assets/images/send.png"),
 };
 
 export { appImages };
