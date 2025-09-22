@@ -6,6 +6,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 //   KeyboardToolbar,
 //   KeyboardAwareScrollView
 // } from "react-native-keyboard-controller";
+import { responsiveWidth } from "react-native-responsive-dimensions";
 import Button from "../button";
 
 interface ThemeColors {
@@ -56,12 +57,18 @@ const MainWrapper: React.FC<MainWrapperProps> = ({
       style={[
         border ? styles.container : styles.border,
 
-        {
-          paddingTop: wp(10),
-          borderTopEndRadius: wp(10),
-          borderTopStartRadius: wp(10),
-          backgroundColor: colors.white,
-        },
+        border
+          ? {
+              paddingTop: wp(10),
+              borderTopEndRadius: wp(10),
+              borderTopStartRadius: wp(10),
+              backgroundColor: colors.background,
+            }
+          : {
+              backgroundColor: colors.background,
+              flex: 1,
+              paddingHorizontal: wp(4),
+            },
       ]}
     >
       {/* <KeyboardAwareScrollView
@@ -111,6 +118,8 @@ const MainWrapper: React.FC<MainWrapperProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingHorizontal: responsiveWidth(4),
+    backgroundColor: "#F6EFE9",
   },
   scroll: {
     flexGrow: 1,

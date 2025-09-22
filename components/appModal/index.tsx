@@ -1,15 +1,19 @@
 import { FontFamily } from "@/constants/Fonts";
+import { globalStyles } from "@/constants/globalStyles";
 import { appImages, useOrientation } from "@/services";
-import React, { memo, useEffect } from "react";
+import React, { memo } from "react";
 import {
   Image,
   Modal,
+  Pressable,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 import { responsiveFontSize } from "react-native-responsive-dimensions";
+import CText from "../CText";
+import Spacer from "../spacer";
 
 interface ThemeColors {
   dark: string;
@@ -26,6 +30,9 @@ interface AppModalProps {
   title: string;
   colors: ThemeColors;
   navigate?: () => void;
+  variant?: "primary" | "secondary";
+  onPressYes?: () => void;
+  onPressNo?: () => void;
 }
 
 const AppModal: React.FC<AppModalProps> = ({
@@ -35,6 +42,9 @@ const AppModal: React.FC<AppModalProps> = ({
   message,
   colors,
   navigate,
+  onPressYes,
+  onPressNo,
+  variant = "primary",
 }) => {
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const styles = createStyles(
@@ -46,19 +56,19 @@ const AppModal: React.FC<AppModalProps> = ({
     hp
   );
 
-  useEffect(() => {
-    if (visible) {
-      const timer = setTimeout(() => {
-        if (navigate) {
-          navigate();
-        } else {
-          onClose();
-        }
-      }, 3000);
+  // useEffect(() => {
+  //   if (visible) {
+  //     const timer = setTimeout(() => {
+  //       if (navigate) {
+  //         navigate();
+  //       } else {
+  //         onClose();
+  //       }
+  //     }, 3000);
 
-      return () => clearTimeout(timer);
-    }
-  }, [visible]);
+  //     return () => clearTimeout(timer);
+  //   }
+  // }, [visible]);
 
   return (
     <Modal
@@ -66,6 +76,7 @@ const AppModal: React.FC<AppModalProps> = ({
       onRequestClose={onClose}
       transparent
       animationType="fade"
+      statusBarTranslucent
     >
       <TouchableOpacity
         activeOpacity={0.7}
@@ -73,14 +84,84 @@ const AppModal: React.FC<AppModalProps> = ({
         style={styles.overlay}
       >
         <View style={styles.container}>
-          <Image
-            source={appImages.modalTick}
-            style={styles.icon}
-            resizeMode="contain"
-          />
+          {variant == "secondary" ? (
+            <>
+              <Image
+                source={appImages.tickSquare}
+                style={styles.icon1}
+                resizeMode="contain"
+              />
 
-          <Text style={styles.title}>{title}</Text>
-          <Text style={styles.message}>{message}</Text>
+              <CText lineHeight={24} size={1.6} font="medium">
+                {title}
+              </CText>
+              <Spacer height={1} />
+              <View
+                style={[
+                  globalStyles.justifyContentSpaceBetween,
+                  { gap: wp(2) },
+                ]}
+              >
+                <Pressable
+                  onPress={onPressYes}
+                  style={{
+                    width: wp(35),
+                    backgroundColor: colors.primaryThemeColor,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: wp(2),
+                    borderRadius: wp(3),
+                    shadowColor: "#00000066",
+                    elevation: 5,
+                    margin: wp(0.3),
+                  }}
+                >
+                  <CText
+                    color={colors.white}
+                    font="semiBold"
+                    lineHeight={24}
+                    size={1.6}
+                  >
+                    YES
+                  </CText>
+                </Pressable>
+                <Pressable
+                  onPress={onPressNo}
+                  style={{
+                    width: wp(35),
+                    backgroundColor: colors.primaryThemeColor,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: wp(2),
+                    borderRadius: wp(3),
+                    shadowColor: "#00000066",
+                    elevation: 4,
+                    margin: wp(0.2),
+                  }}
+                >
+                  <CText
+                    color={colors.white}
+                    font="semiBold"
+                    lineHeight={24}
+                    size={1.6}
+                  >
+                    NO
+                  </CText>
+                </Pressable>
+              </View>
+            </>
+          ) : (
+            <>
+              <Image
+                source={appImages.modalTick}
+                style={styles.icon}
+                resizeMode="contain"
+              />
+
+              <Text style={styles.title}>{title}</Text>
+              <Text style={styles.message}>{message}</Text>
+            </>
+          )}
         </View>
       </TouchableOpacity>
     </Modal>
@@ -128,18 +209,24 @@ const createStyles = (
       height: wp(40),
       marginBottom: wp(4),
     },
+    icon1: {
+      width: wp(15),
+      height: wp(15),
+      marginBottom: wp(4),
+    },
     title: {
-      fontSize: responsiveFontSize(3),
-      fontFamily: FontFamily.appExtraBold,
-      color: colors.primaryThemeColor,
+      fontSize: responsiveFontSize(2.4),
+      fontFamily: FontFamily.appBold,
+      color: colors.dark,
+      textAlign: "center",
       marginBottom: wp(5),
     },
     message: {
-      fontSize: responsiveFontSize(2),
+      fontSize: responsiveFontSize(1.6),
       fontFamily: FontFamily.appRegular,
       color: colors.textBlackLightColor,
       textAlign: "center",
-      lineHeight: responsiveFontSize(3),
+      lineHeight: responsiveFontSize(2.4),
     },
   });
 

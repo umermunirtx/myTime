@@ -1,5 +1,4 @@
 import {
-  Button,
   Description,
   Header,
   Heading,
@@ -63,7 +62,7 @@ const languages = () => {
   return (
     <ParentWrapper colors={colors}>
       <Header
-        hideHeader={false}
+        hideHeader={true}
         inVisibleHeader={true}
         colors={colors}
         statusBarBackgroundColor={colors.transparent}
@@ -71,7 +70,14 @@ const languages = () => {
         leftIcons={false}
         backIcon={true}
       />
-      <MainWrapper colors={colors}>
+      <MainWrapper
+        showButton
+        buttonTitle="NEXT"
+        onButtonPress={() => {
+          router.replace("/authFlow/signin");
+        }}
+        colors={colors}
+      >
         <Heading text="Select Language" colors={colors} />
         <Description
           text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
@@ -121,21 +127,12 @@ const languages = () => {
             keyExtractor={(item, index) => index?.toString()}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
-              marginHorizontal: wp(4),
               marginTop: wp(4),
               marginBottom: wp(20),
             }}
           />
         </View>
       </MainWrapper>
-      <Button
-        colors={colors}
-        onPress={() => {
-          router.replace("/authFlow/signin");
-        }}
-      >
-        Next
-      </Button>
     </ParentWrapper>
   );
 };
@@ -161,7 +158,6 @@ const createStyles = (
       marginTop: wp(3),
       marginBottom: wp(8),
       alignSelf: "flex-end",
-      marginHorizontal: wp(4),
     },
     itemContainer: {
       marginBottom: wp(3),

@@ -31,12 +31,14 @@ interface CTextProps extends RNTextProps {
   color?: string;
   style?: TextStyle | TextStyle[];
   children: React.ReactNode;
+  lineHeight?: number;
 }
 
 const CText: React.FC<CTextProps> = ({
   font = "regular",
   size = 1.6,
   color,
+  lineHeight,
   style,
   children,
   ...rest
@@ -47,6 +49,7 @@ const CText: React.FC<CTextProps> = ({
     fontFamily: fontMap[font],
     fontSize: responsiveFontSize(size),
     color: color ?? colors.textBlackColor,
+    lineHeight: lineHeight ?? 27,
   };
 
   return (

@@ -41,7 +41,7 @@ export default function CustomTabBar({ state, descriptors, navigation }: any) {
   // const [showModal, setShowModal] = useState<boolean>(false);
   const CUSTOM_ICONS: Record<string, any> = {
     home: require("@/assets/images/homeTabIcon.png"),
-    myTickets: require("@/assets/images/myTickets.png"),
+    tickets: require("@/assets/images/myTickets.png"),
     wallet: require("@/assets/images/wallet.png"),
     settings: require("@/assets/images/settingsTabIcon.png"),
   };

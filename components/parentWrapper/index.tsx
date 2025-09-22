@@ -19,7 +19,7 @@ interface ParentWrapperProps {
 const ParentWrapper: React.FC<ParentWrapperProps> = ({
   colors,
   children,
-  backgroundColor = colors.white,
+  backgroundColor = colors.background,
 }) => {
   const insets = useSafeAreaInsets();
   console.log("insets", insets);

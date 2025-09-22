@@ -34,7 +34,6 @@ const Heading: React.FC<HeadingProps> = ({
     align,
     marginBottom: wp(marginBottom),
     fontSize: responsiveFontSize(fontSize),
-    marginHorizontal: wp(4),
   });
 
   return <Text style={[styles.heading, style]}>{text}</Text>;

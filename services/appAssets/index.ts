@@ -45,6 +45,20 @@ const appImages = {
   hospital: require("../../assets/images/hospital.png"),
   heart: require("../../assets/images/heart.png"),
   send: require("../../assets/images/send.png"),
+  coins: require("../../assets/images/coins.png"),
+  branch: require("../../assets/images/branch.png"),
+  amount: require("../../assets/images/amount.png"),
+  bankIcon: require("../../assets/images/bank_icon.png"),
+  people: require("../../assets/images/people.png"),
+  clock: require("../../assets/images/clock.png"),
+  tickSquare: require("../../assets/images/tick_square.png"),
+  magnify: require("../../assets/images/magnify.png"),
+  govt: require("../../assets/images/govt.png"),
+  telecom: require("../../assets/images/telecom.png"),
+  branches: require("../../assets/images/branches.png"),
+  bankBackground: require("../../assets/images/bankBackground.png"),
+  finance: require("../../assets/images/finance.png"),
+  tick: require("../../assets/images/tick.png"),
 };
 
 export { appImages };

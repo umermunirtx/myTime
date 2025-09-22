@@ -4,6 +4,7 @@ import React, { memo } from "react";
 import {
   Image,
   ImageSourcePropType,
+  Pressable,
   StyleSheet,
   TouchableOpacity,
   View,
@@ -24,58 +25,106 @@ export interface BankCardItem {
   distance: string;
   status: string;
   isFavorite: boolean;
+
+  branches?: string;
+  description?: string;
 }
 
 interface BankCardProps {
   item: BankCardItem;
   onFavoritePress?: () => void;
+  onPress?: () => void;
+  varient?: "primary" | "secondary";
 }
 
 const BankCard: React.FC<BankCardProps> = memo(
   ({
-    item: { image, title, distance, status, isFavorite },
+    item: {
+      image,
+      title,
+      distance,
+      status,
+      isFavorite,
+
+      branches,
+      description,
+    },
+    varient = "primary",
     onFavoritePress,
+    onPress,
   }) => {
     const { colors } = useTheme();
     const { wp } = useOrientation();
     const styles = createStyles(colors as ThemeColors, wp);
 
     return (
-      <View style={styles.card}>
+      <Pressable onPress={onPress} style={styles.card}>
         <Image source={image} style={styles.image} />
         <View style={styles.content}>
           <CText font="semiBold" size={2} style={styles.name}>
             {title}
           </CText>
 
-          <View style={styles.row}>
-            <Image
-              source={appImages.location} // 🧭 Location icon
-              style={styles.icon}
-            />
-            <CText font="regular" size={1.8} color={colors.grey2}>
-              {distance}
-            </CText>
-          </View>
+          {varient == "primary" ? (
+            <View style={styles.row}>
+              <Image
+                source={appImages.location} // 🧭 Location icon
+                style={styles.icon}
+              />
+              <CText
+                font="semiBold"
+                size={1.8}
+                lineHeight={24}
+                color={colors.grey}
+              >
+                {distance}
+              </CText>
+            </View>
+          ) : (
+            <View style={styles.row}>
+              <Image
+                source={appImages.branches} // 🧭 Location icon
+                style={styles.icon}
+              />
+              <CText
+                font="semiBold"
+                size={1.8}
+                lineHeight={24}
+                color={colors.grey2}
+              >
+                {branches}
+              </CText>
+            </View>
+          )}
 
-          <View style={styles.row}>
-            <Image
-              source={appImages.timer} // 🕒 Clock icon
-              style={styles.icon}
-            />
-            <CText font="regular" size={1.8} color={colors.orange}>
-              {status}
+          {varient == "primary" ? (
+            <View style={styles.row}>
+              <Image
+                source={appImages.timer} // 🕒 Clock icon
+                style={styles.icon}
+              />
+              <CText
+                font="semiBold"
+                lineHeight={24}
+                size={1.8}
+                color={colors.grey}
+              >
+                {status}
+              </CText>
+            </View>
+          ) : (
+            <CText font="medium" size={1.4} lineHeight={21} color={colors.grey}>
+              {description}
             </CText>
-          </View>
+          )}
         </View>
 
-        <TouchableOpacity onPress={onFavoritePress}>
-          <Image
-            source={isFavorite ? appImages.heart : appImages.heartOutline}
-            style={styles.favoriteIcon}
-          />
-        </TouchableOpacity>
-      </View>
+        {isFavorite && (
+          <TouchableOpacity onPress={onFavoritePress}>
+            <Image source={appImages.heart} style={styles.favoriteIcon} />
+          </TouchableOpacity>
+        )}
+      </Pressable>
     );
   }
 );
@@ -99,8 +148,8 @@ const createStyles = (colors: ThemeColors, wp: (val: number) => number) =>
       shadowRadius: 2,
     },
     image: {
-      height: wp(15),
-      width: wp(15),
+      height: wp(20),
+      width: wp(20),
       borderRadius: wp(2),
       marginRight: wp(3),
     },

@@ -122,7 +122,6 @@ const createStyles = (
   StyleSheet.create({
     mainContainer: {
       // width: "100%",
-      marginHorizontal: wp(3.5),
     },
     position: {
       position: "absolute",

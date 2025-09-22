@@ -175,7 +175,7 @@ const createStyles = (
   StyleSheet.create({
     mainContainer: {
       paddingBottom: 0,
-      marginHorizontal: wp(4),
+
       // rowGap: wp(5),
     },
     Container: {

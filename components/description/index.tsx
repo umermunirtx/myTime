@@ -23,7 +23,7 @@ const Description: React.FC<DescriptionProps> = ({
   colors,
   align = "left",
   marginBottom = 5,
-  fontSize = 2,
+  fontSize = 1.6,
   style,
   color = colors?.textBlackLightColor || "rgba(52, 52, 52, 1)",
 }) => {
@@ -33,9 +33,8 @@ const Description: React.FC<DescriptionProps> = ({
     color: color,
     align,
     marginBottom: wp(marginBottom),
-    marginHorizontal: wp(4),
     fontSize: responsiveFontSize(fontSize),
-    lineHeight: responsiveFontSize(3),
+    lineHeight: responsiveFontSize(2.4),
   });
 
   return <Text style={[styles.description, style]}>{text}</Text>;
@@ -45,7 +44,6 @@ interface StyleProps {
   color: string;
   align: "left" | "center" | "right";
   marginBottom: number;
-  marginHorizontal: number;
   fontSize: number;
   lineHeight: number;
 }
@@ -54,17 +52,17 @@ const createStyles = ({
   color,
   align,
   marginBottom,
-  marginHorizontal,
+
   fontSize,
   lineHeight,
 }: StyleProps) =>
   StyleSheet.create({
     description: {
-      fontFamily: FontFamily.appRegular,
+      fontFamily: FontFamily.appMedium,
       color,
       textAlign: align,
       marginBottom,
-      marginHorizontal,
+
       fontSize,
       lineHeight,
     },
