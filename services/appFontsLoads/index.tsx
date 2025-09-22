@@ -2,7 +2,13 @@ import { FontFamily } from "@/constants/Fonts";
 import { useFonts } from "expo-font";
 import { router } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import React, { createContext, ReactNode, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { LogBox } from "react-native";
 import FlashMessage from "react-native-flash-message";
 import { useSelector } from "react-redux";
@@ -21,39 +27,38 @@ interface FontProviderProps {
 
 const FontProvider: React.FC<FontProviderProps> = ({ children }) => {
   SplashScreen.preventAutoHideAsync();
-  
+
   const [status, setStatus] = useState<boolean>(false);
   LogBox.ignoreAllLogs();
 
   const [fontsLoaded] = useFonts({
-  [FontFamily.appThin]:              require('../../assets/fonts/Inter_18pt-Thin.ttf'),
-  [FontFamily.appThinItalic]:        require('../../assets/fonts/Inter_18pt-ThinItalic.ttf'),
+    [FontFamily.appThin]: require("../../assets/fonts/Nunito-Italic.ttf"),
+    [FontFamily.appThinItalic]: require("../../assets/fonts/Nunito-Italic.ttf"),
 
-  [FontFamily.appExtraLight]:        require('../../assets/fonts/Inter_18pt-ExtraLight.ttf'),
-  [FontFamily.appExtraLightItalic]:  require('../../assets/fonts/Inter_18pt-ExtraLightItalic.ttf'),
+    [FontFamily.appExtraLight]: require("../../assets/fonts/Nunito-ExtraLight.ttf"),
+    [FontFamily.appExtraLightItalic]: require("../../assets/fonts/Nunito-ExtraLightItalic.ttf"),
 
-  [FontFamily.appLight]:             require('../../assets/fonts/Inter_18pt-Light.ttf'),
-  [FontFamily.appLightItalic]:       require('../../assets/fonts/Inter_18pt-LightItalic.ttf'),
+    [FontFamily.appLight]: require("../../assets/fonts/Nunito-Light.ttf"),
+    [FontFamily.appLightItalic]: require("../../assets/fonts/Nunito-LightItalic.ttf"),
 
-  [FontFamily.appRegular]:           require('../../assets/fonts/Inter_18pt-Regular.ttf'),
-  [FontFamily.appItalic]:            require('../../assets/fonts/Inter_18pt-Italic.ttf'),
+    [FontFamily.appRegular]: require("../../assets/fonts/Nunito-Regular.ttf"),
+    [FontFamily.appItalic]: require("../../assets/fonts/Nunito-Regular.ttf"),
 
-  [FontFamily.appMedium]:            require('../../assets/fonts/Inter_18pt-Medium.ttf'),
-  [FontFamily.appMediumItalic]:      require('../../assets/fonts/Inter_18pt-MediumItalic.ttf'),
+    [FontFamily.appMedium]: require("../../assets/fonts/Nunito-Medium.ttf"),
+    [FontFamily.appMediumItalic]: require("../../assets/fonts/Nunito-MediumItalic.ttf"),
 
-  [FontFamily.appSemiBold]:          require('../../assets/fonts/Inter_18pt-SemiBold.ttf'),
-  [FontFamily.appSemiBoldItalic]:    require('../../assets/fonts/Inter_18pt-SemiBoldItalic.ttf'),
+    [FontFamily.appSemiBold]: require("../../assets/fonts/Nunito-SemiBold.ttf"),
+    [FontFamily.appSemiBoldItalic]: require("../../assets/fonts/Nunito-SemiBoldItalic.ttf"),
 
-  [FontFamily.appBold]:              require('../../assets/fonts/Inter_18pt-Bold.ttf'),
-  [FontFamily.appBoldItalic]:        require('../../assets/fonts/Inter_18pt-BoldItalic.ttf'),
+    [FontFamily.appBold]: require("../../assets/fonts/Nunito-Bold.ttf"),
+    [FontFamily.appBoldItalic]: require("../../assets/fonts/Nunito-BoldItalic.ttf"),
 
-  [FontFamily.appExtraBold]:         require('../../assets/fonts/Inter_18pt-ExtraBold.ttf'),
-  [FontFamily.appExtraBoldItalic]:   require('../../assets/fonts/Inter_18pt-ExtraBoldItalic.ttf'),
+    [FontFamily.appExtraBold]: require("../../assets/fonts/Nunito-ExtraBold.ttf"),
+    [FontFamily.appExtraBoldItalic]: require("../../assets/fonts/Nunito-ExtraBoldItalic.ttf"),
 
-  [FontFamily.appBlack]:             require('../../assets/fonts/Inter_18pt-Black.ttf'),
-  [FontFamily.appBlackItalic]:       require('../../assets/fonts/Inter_18pt-BlackItalic.ttf'),
-});
-
+    [FontFamily.appBlack]: require("../../assets/fonts/Nunito-Black.ttf"),
+    [FontFamily.appBlackItalic]: require("../../assets/fonts/Nunito-BlackItalic.ttf"),
+  });
 
   useEffect(() => {
     if (fontsLoaded) {
@@ -81,4 +86,3 @@ const useLoadedFont = (): FontContextType => {
 };
 
 export { FontProvider, useLoadedFont };
-

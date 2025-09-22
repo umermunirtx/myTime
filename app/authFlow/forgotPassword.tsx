@@ -1,11 +1,6 @@
-import {
-  Description,
-  Header,
-  Heading,
-  InputField,
-  MainWrapper,
-  ParentWrapper,
-} from "@/components";
+import { Header, InputField, MainWrapper, ParentWrapper } from "@/components";
+import CText from "@/components/CText";
+import Spacer from "@/components/spacer";
 import {
   appImages,
   handleEmailCheck,
@@ -69,12 +64,17 @@ const CreatePassword = () => {
         changeHeaderView={{ backgroundColor: colors.primaryThemeColor }}
       />
 
-      <Heading color={colors.white} text="Forgot Password" colors={colors} />
-      <Description
-        color={colors.white}
-        text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
-        colors={colors}
-      />
+      <View style={{ marginHorizontal: wp(4) }}>
+        <CText size={2.4} font="extraBold" lineHeight={36} color={colors.white}>
+          {"Forgot Password"}
+        </CText>
+        <CText size={1.6} font="bold" lineHeight={24} color={colors.white}>
+          {
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vitae mattis enim"
+          }
+        </CText>
+        <Spacer height={4} />
+      </View>
       <MainWrapper
         colors={colors}
         showButton={true}

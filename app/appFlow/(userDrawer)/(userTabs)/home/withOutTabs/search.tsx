@@ -4,6 +4,7 @@ import InputField from "@/components/inputField";
 import Spacer from "@/components/spacer";
 import { FontFamily } from "@/constants/Fonts";
 import { appImages, useOrientation, useTheme } from "@/services";
+import { router } from "expo-router";
 import { useState } from "react";
 import { FlatList, StyleSheet } from "react-native";
 import { responsiveFontSize } from "react-native-responsive-dimensions";
@@ -96,7 +97,7 @@ const Search = () => {
         leftIcons={true}
         centerIcons={true}
         centerTitle={"Search"}
-        rightIcons={true}
+        rightIcons={appImages.apple}
       />
       <MainWrapper colors={colors}>
         <InputField
@@ -109,6 +110,12 @@ const Search = () => {
           data={favoritesData}
           renderItem={({ item, index }) => (
             <BankCard
+              onPress={() => {
+                router.navigate({
+                  pathname:
+                    "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/filter",
+                });
+              }}
               item={item}
               onFavoritePress={() => handleFavoriteToggle(index)}
             />

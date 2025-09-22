@@ -1,11 +1,6 @@
-import {
-  Description,
-  Header,
-  Heading,
-  MainWrapper,
-  ParentWrapper,
-} from "@/components";
+import { Header, MainWrapper, ParentWrapper } from "@/components";
 import CText from "@/components/CText";
+import Spacer from "@/components/spacer";
 import { FontFamily } from "@/constants/Fonts";
 import { useOrientation, useTheme } from "@/services";
 import { router } from "expo-router";
@@ -62,7 +57,7 @@ const languages = () => {
   return (
     <ParentWrapper colors={colors}>
       <Header
-        hideHeader={true}
+        hideHeader={false}
         inVisibleHeader={true}
         colors={colors}
         statusBarBackgroundColor={colors.transparent}
@@ -78,11 +73,17 @@ const languages = () => {
         }}
         colors={colors}
       >
-        <Heading text="Select Language" colors={colors} />
-        <Description
-          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
-          colors={colors}
-        />
+        <View style={{}}>
+          <CText size={2.4} font="extraBold" lineHeight={36}>
+            {"Select Language"}
+          </CText>
+          <CText size={1.6} font="bold" lineHeight={24}>
+            {
+              "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vitae mattis enim"
+            }
+          </CText>
+          <Spacer height={2} />
+        </View>
 
         <View style={[styles.spaceBeweenInputs]}>
           <FlatList

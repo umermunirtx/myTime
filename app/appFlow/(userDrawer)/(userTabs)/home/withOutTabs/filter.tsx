@@ -1,10 +1,17 @@
-import { Description, Header, MainWrapper, ParentWrapper } from "@/components";
+import { Header, MainWrapper, ParentWrapper } from "@/components";
+import CText from "@/components/CText";
+import Spacer from "@/components/spacer";
 import { FontFamily } from "@/constants/Fonts";
-import { useOrientation, useTheme } from "@/services";
-import { StyleSheet } from "react-native";
-import { responsiveFontSize } from "react-native-responsive-dimensions";
+import { appImages, useOrientation, useTheme } from "@/services";
+import MultiSlider from "@ptomasroos/react-native-multi-slider";
+import { router } from "expo-router";
+import { useState } from "react";
+import { Image, StyleSheet, View } from "react-native";
+import {
+  responsiveFontSize,
+  responsiveScreenWidth,
+} from "react-native-responsive-dimensions";
 import { useDispatch, useSelector } from "react-redux";
-
 interface ThemeColors {
   primaryThemeColor: string;
   redColor: string;
@@ -22,7 +29,7 @@ const Filter = () => {
   const userInfo = useSelector((state: any) => state.userData);
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const { colors } = useTheme();
-
+  const [sliderValues, setSliderValues] = useState([0, 100]);
   const styles = createStyles(
     colors,
     windowWidth,
@@ -32,6 +39,52 @@ const Filter = () => {
     hp
   );
 
+  // ✅ Define your objects here
+  const queueOptions = [
+    { id: 1, label: "Low wait (1–3 in queue)" },
+    { id: 2, label: "Medium wait (4–7 in queue)" },
+    { id: 3, label: "Busy (8+)" },
+  ];
+  const Marker = ({ currentValue }) => {
+    return (
+      <View style={{ alignItems: "center", justifyContent: "center" }}>
+        <View
+          style={{
+            height: wp(7.5),
+            width: wp(14.2),
+            borderRadius: wp(8),
+            backgroundColor: colors.secondaryThemeColor,
+            alignItems: "center",
+            justifyContent: "center",
+            flexDirection: "row",
+            gap: wp(0.5),
+          }}
+        >
+          <Image
+            source={appImages.pin}
+            style={{
+              width: responsiveScreenWidth(2.5),
+              height: responsiveScreenWidth(3),
+              resizeMode: "contain",
+              tintColor: colors.dark,
+            }}
+          />
+          <CText font="semiBold" size={1} style={styles.markerLabel}>
+            {currentValue}KM
+          </CText>
+        </View>
+        <View
+          style={[
+            styles.marker,
+            {
+              borderColor: colors.secondaryThemeColor,
+              backgroundColor: colors.secondaryThemeColor,
+            },
+          ]}
+        />
+      </View>
+    );
+  };
   return (
     <ParentWrapper colors={colors}>
       <Header
@@ -43,12 +96,116 @@ const Filter = () => {
         backIcon={true}
         leftIcons={true}
         centerIcons={true}
-        centerTitle={"filter"}
+        centerTitle={"Filter"}
       />
-      <MainWrapper colors={colors}>
-        <Description
-          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
-          colors={colors}
+      <MainWrapper
+        showButton
+        onButtonPress={() => {
+          router.navigate({
+            pathname:
+              "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/search",
+          });
+        }}
+        buttonTitle="Apply"
+        colors={colors}
+      >
+        <CText font="semiBold" size={1.6} lineHeight={24}>
+          {"Services"}
+        </CText>
+        <Spacer height={2} />
+        <View
+          style={[
+            {
+              gap: wp(3),
+              flexDirection: "row",
+              alignItems: "center",
+            },
+          ]}
+        >
+          <View
+            style={{
+              borderWidth: wp(0.5),
+              borderColor: colors.grey2,
+              borderRadius: wp(1),
+            }}
+          >
+            <Image
+              source={appImages.tick}
+              style={{ width: wp(4), height: wp(4), tintColor: colors.grey2 }}
+            />
+          </View>
+          <CText font="medium" size={1.6} lineHeight={24}>
+            {"Banks"}
+          </CText>
+        </View>
+        <Spacer height={2} />
+
+        <CText font="semiBold" size={1.6} lineHeight={24}>
+          {"Queue Status"}
+        </CText>
+        <Spacer height={2} />
+
+        {/* ✅ Map through the 3 objects */}
+        {queueOptions.map((item) => (
+          <View
+            key={item.id}
+            style={{
+              gap: wp(3),
+              flexDirection: "row",
+              alignItems: "center",
+              marginBottom: hp(1.5),
+            }}
+          >
+            <View
+              style={{
+                borderWidth: wp(0.5),
+                borderColor: colors.grey2,
+                borderRadius: wp(1),
+              }}
+            >
+              <Image
+                source={appImages.tick}
+                style={{
+                  width: wp(4),
+                  height: wp(4),
+                  tintColor: colors.grey2,
+                }}
+              />
+            </View>
+            <CText font="medium" size={1.6} lineHeight={24}>
+              {item.label}
+            </CText>
+          </View>
+        ))}
+
+        <Spacer height={2} />
+        <CText font="semiBold" size={1.6} lineHeight={24}>
+          {"Distance"}
+        </CText>
+        <Spacer height={5} />
+        <MultiSlider
+          min={10}
+          max={150}
+          step={10}
+          values={sliderValues}
+          onValuesChange={(values) => setSliderValues(values)}
+          selectedStyle={{
+            backgroundColor: colors.secondaryThemeColor,
+            height: hp(1.3),
+            borderRadius: wp(5),
+          }}
+          unselectedStyle={{
+            backgroundColor: colors.inputFieldBackground,
+            height: hp(1.3),
+            borderRadius: wp(1),
+            borderWidth: wp(0.3),
+            borderColor: colors.inputFieldBackground,
+          }}
+          containerStyle={{ alignSelf: "center", marginHorizontal: wp(5) }}
+          customMarker={(e) => <Marker currentValue={e.currentValue} />}
+          allowOverlap={false}
+          snapped
+          enableLabel={false}
         />
       </MainWrapper>
     </ParentWrapper>
@@ -86,5 +243,28 @@ const createStyles = (
       paddingVertical: wp(4),
       flexDirection: "row",
       borderRadius: wp(2),
+    },
+    markerLabel: {
+      color: "#000000",
+    },
+    marker: {
+      height: wp(6),
+      width: wp(6),
+      borderRadius: wp(3),
+      borderWidth: wp(0.8),
+      marginBottom: wp(7.5),
+      marginTop: wp(3),
+    },
+
+    sliderLabelRow: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      marginTop: wp(3),
+      paddingHorizontal: wp(2),
+    },
+    rangeLabel: {
+      fontSize: responsiveFontSize(1.6),
+      // fontFamily: FontFamily.NunitoBold,
+      color: "#000",
     },
   });

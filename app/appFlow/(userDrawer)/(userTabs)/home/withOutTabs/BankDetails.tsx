@@ -103,7 +103,17 @@ const BankDetails = () => {
         />
       </ImageBackground>
       <MainWrapper colors={colors}>
-        <CText size={1.8} lineHeight={24} font="semiBold">
+        <CText
+          onPress={() =>
+            router.navigate({
+              pathname:
+                "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/BranchesFilter",
+            })
+          }
+          size={1.8}
+          lineHeight={24}
+          font="semiBold"
+        >
           {"Bank Name"}
         </CText>
         <Spacer height={2} />

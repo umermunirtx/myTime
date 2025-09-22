@@ -1,40 +1,24 @@
-import { Header, MainWrapper, NotificationComponent, ParentWrapper } from "@/components";
+import {
+  Header,
+  MainWrapper,
+  NotificationComponent,
+  ParentWrapper,
+} from "@/components";
 import { appImages, useOrientation, useTheme } from "@/services";
 import React from "react";
-import {
-  FlatList
-} from "react-native";
-
-
+import { FlatList } from "react-native";
 
 const notifications = [
   {
     id: "1",
     icon: appImages.notificationTickIcon,
-    title: "Deep Breath Exercise Done",
+    title: "Ticket Reserved",
     date: "2 day ago | 09:24 AM",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore",
     type: "info",
   },
-  {
-    id: "2",
-    icon: appImages.notificationBellIcon,
-    title: "User Wants to contact",
-    date: "2 day ago | 09:24 AM",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore",
-    type: "info",
-  },
-  {
-    id: "3",
-    icon: appImages.notificationBellIcon,
-    title: "User Wants to contact",
-    date: "2 day ago | 09:24 AM",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore",
-    type: "info",
-  },
+
   {
     id: "4",
     icon: appImages.notificationBellIcon,
@@ -47,7 +31,7 @@ const notifications = [
   {
     id: "5",
     icon: appImages.notificationTickIcon,
-    title: "Deep Breath Exercise Done",
+    title: "Ticket Reserved",
     date: "2 day ago | 09:24 AM",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore",
@@ -62,15 +46,7 @@ const notifications = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore",
     type: "info",
   },
-  {
-    id: "7",
-    icon: appImages.notificationTickIcon,
-    title: "Deep Breath Exercise Done",
-    date: "2 day ago | 09:24 AM",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore",
-    type: "info",
-  },
+
   {
     id: "8",
     icon: appImages.notificationBellIcon,
@@ -83,7 +59,7 @@ const notifications = [
   {
     id: "9",
     icon: appImages.notificationTickIcon,
-    title: "Deep Breath Exercise Done",
+    title: "Ticket Reserved",
     date: "2 day ago | 09:24 AM",
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore",
@@ -119,7 +95,7 @@ const NotificationScreen = () => {
       <MainWrapper colors={colors} showButton={false}>
         <FlatList
           data={notifications}
-          keyExtractor={(item,index) => index?.toString()}
+          keyExtractor={(item, index) => index?.toString()}
           renderItem={({ item }) => (
             <NotificationComponent item={item} colors={colors} />
           )}
@@ -131,5 +107,3 @@ const NotificationScreen = () => {
 };
 
 export default NotificationScreen;
-
-

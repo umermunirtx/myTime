@@ -1,13 +1,13 @@
 import {
   Button,
-  Description,
   Header,
-  Heading,
   InputField,
   MainWrapper,
   OrContinueWith,
   ParentWrapper,
 } from "@/components";
+import CText from "@/components/CText";
+import Spacer from "@/components/spacer";
 import { FontFamily } from "@/constants/Fonts";
 import {
   appImages,
@@ -71,7 +71,7 @@ const Signup = () => {
   useFocusEffect(
     useCallback(() => {
       if (__DEV__) {
-        setEmail("m.ramzan@txdynamics.io"), setPassword("Ramzan@034");
+        setEmail("user@yopmail.com"), setPassword("User@123");
       }
     }, [])
   );
@@ -113,12 +113,17 @@ const Signup = () => {
         changeHeaderView={{ backgroundColor: colors.primaryThemeColor }}
       />
 
-      <Heading color={colors.white} text="Sign Up" colors={colors} />
-      <Description
-        color={colors.white}
-        text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
-        colors={colors}
-      />
+      <View style={{ marginHorizontal: wp(4) }}>
+        <CText size={2.4} font="extraBold" lineHeight={36} color={colors.white}>
+          {"Sign Up"}
+        </CText>
+        <CText size={1.6} font="bold" lineHeight={24} color={colors.white}>
+          {
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vitae mattis enim"
+          }
+        </CText>
+        <Spacer height={4} />
+      </View>
       <MainWrapper colors={colors}>
         <View style={styles.spaceBeweenInputs}>
           <InputField

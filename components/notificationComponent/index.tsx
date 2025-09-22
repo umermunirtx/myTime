@@ -1,9 +1,9 @@
-import { FontFamily } from '@/constants/Fonts';
-import { useOrientation } from '@/services';
-import { Image } from 'expo-image';
-import React, { memo } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { responsiveFontSize } from 'react-native-responsive-dimensions';
+import { FontFamily } from "@/constants/Fonts";
+import { useOrientation } from "@/services";
+import { Image } from "expo-image";
+import React, { memo } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { responsiveFontSize } from "react-native-responsive-dimensions";
 
 interface ThemeColors {
   textBlackColor: string;
@@ -16,11 +16,14 @@ interface ThemeColors {
 
 interface NotificationComponentProps {
   item: any;
-  colors: ThemeColors
+  colors: ThemeColors;
 }
 
-const NotificationComponent: React.FC<NotificationComponentProps> = ({ item, colors }) => {
- const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
+const NotificationComponent: React.FC<NotificationComponentProps> = ({
+  item,
+  colors,
+}) => {
+  const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const styles = createStyles(
     colors,
     windowWidth,
@@ -30,26 +33,26 @@ const NotificationComponent: React.FC<NotificationComponentProps> = ({ item, col
     hp
   );
   return (
-     <View style={styles.card}>
-          <View style={styles.row}>
-            <Image source={item.icon} style={styles.icon} contentFit="contain" />
-            <View style={styles.textContent}>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text style={styles.date}>{item.date}</Text>
-            </View>
-          </View>
-          {item.type === "action" && (
-            <View style={styles.buttonRow}>
-              <TouchableOpacity activeOpacity={0.7} style={styles.rejectButton}>
-                <Text style={styles.rejectText}>REJECT</Text>
-              </TouchableOpacity>
-              <TouchableOpacity activeOpacity={0.7} style={styles.acceptButton}>
-                <Text style={styles.acceptText}>ACCEPT</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-          <Text style={styles.description}>{item.description}</Text>
+    <View style={styles.card}>
+      <View style={styles.row}>
+        <Image source={item.icon} style={styles.icon} contentFit="contain" />
+        <View style={styles.textContent}>
+          <Text style={styles.title}>{item.title}</Text>
+          <Text style={styles.date}>{item.date}</Text>
         </View>
+      </View>
+      {item.type === "action" && (
+        <View style={styles.buttonRow}>
+          <TouchableOpacity activeOpacity={0.7} style={styles.rejectButton}>
+            <Text style={styles.rejectText}>REJECT</Text>
+          </TouchableOpacity>
+          <TouchableOpacity activeOpacity={0.7} style={styles.acceptButton}>
+            <Text style={styles.acceptText}>ACCEPT</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+      <Text style={styles.description}>{item.description}</Text>
+    </View>
   );
 };
 
@@ -80,18 +83,20 @@ const createStyles = (
     },
     title: {
       fontFamily: FontFamily.appSemiBold,
-      fontSize: responsiveFontSize(2),
+      fontSize: responsiveFontSize(1.6),
       color: colors.textBlackColor,
     },
     date: {
       fontFamily: FontFamily.appRegular,
-      fontSize: responsiveFontSize(1.8),
-      color: colors.grey2,
+      fontSize: responsiveFontSize(1.6),
+      color: "#26272C",
+      lineHeight: 21,
     },
     description: {
       fontFamily: FontFamily.appRegular,
-      fontSize: responsiveFontSize(1.8),
-      color: colors.textBlackLightColor,
+      fontSize: responsiveFontSize(1.4),
+      color: "#26272C",
+      lineHeight: 21,
       marginTop: wp(2),
     },
     buttonRow: {

@@ -1,15 +1,10 @@
-import {
-  Description,
-  Header,
-  Heading,
-  MainWrapper,
-  OTPComponent,
-  ParentWrapper,
-} from "@/components";
+import { Header, MainWrapper, OTPComponent, ParentWrapper } from "@/components";
+import CText from "@/components/CText";
+import Spacer from "@/components/spacer";
 import { handleOTPCheck, useOrientation, useTheme } from "@/services";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Keyboard, StyleSheet } from "react-native";
+import { Keyboard, StyleSheet, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
 
 interface ThemeColors {
@@ -84,12 +79,17 @@ const OTP = () => {
         backIcon={true}
         changeHeaderView={{ backgroundColor: colors.primaryThemeColor }}
       />
-      <Heading color={colors.white} text="Verify Your Email" colors={colors} />
-      <Description
-        color={colors.white}
-        text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
-        colors={colors}
-      />{" "}
+      <View style={{ marginHorizontal: wp(4) }}>
+        <CText size={2.4} font="extraBold" lineHeight={36} color={colors.white}>
+          {"Verify Your Email"}
+        </CText>
+        <CText size={1.6} font="bold" lineHeight={24} color={colors.white}>
+          {
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vitae mattis enim"
+          }
+        </CText>
+        <Spacer height={4} />
+      </View>
       <MainWrapper
         colors={colors}
         showButton={true}

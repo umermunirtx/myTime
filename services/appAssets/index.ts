@@ -59,6 +59,7 @@ const appImages = {
   bankBackground: require("../../assets/images/bankBackground.png"),
   finance: require("../../assets/images/finance.png"),
   tick: require("../../assets/images/tick.png"),
+  pin: require("../../assets/images/pin.png"),
 };
 
 export { appImages };

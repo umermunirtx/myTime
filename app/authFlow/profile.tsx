@@ -1,12 +1,12 @@
 import {
-  Description,
   Header,
-  Heading,
   MainWrapper,
   ParentWrapper,
   UploadphotoCircle,
 } from "@/components";
+import CText from "@/components/CText";
 import InputField from "@/components/inputField";
+import Spacer from "@/components/spacer";
 import {
   appImages,
   handleNameCheck,
@@ -83,16 +83,17 @@ const Profile = () => {
         changeHeaderView={{ backgroundColor: colors.primaryThemeColor }}
       />
 
-      <Heading
-        color={colors.white}
-        text="Create Your Profile"
-        colors={colors}
-      />
-      <Description
-        color={colors.white}
-        text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
-        colors={colors}
-      />
+      <View style={{ marginHorizontal: wp(4) }}>
+        <CText size={2.4} font="extraBold" lineHeight={36} color={colors.white}>
+          {"Create Your Profile"}
+        </CText>
+        <CText size={1.6} font="bold" lineHeight={24} color={colors.white}>
+          {
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vitae mattis enim"
+          }
+        </CText>
+        <Spacer height={4} />
+      </View>
       <MainWrapper
         colors={colors}
         showButton={true}

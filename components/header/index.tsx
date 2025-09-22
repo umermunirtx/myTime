@@ -207,11 +207,6 @@ const Header: React.FC<HeaderProps> = (props) => {
                  </View>
                 </TouchableOpacity>
               } */}
-          <Image
-            source={appImages.notificationIcon}
-            contentFit="contain"
-            style={styles.notificationIcon}
-          />
         </View>
       ) : (
         <View style={{ width: wp(spaceOnRightSideWhenNoIcons || 8) }}></View>
