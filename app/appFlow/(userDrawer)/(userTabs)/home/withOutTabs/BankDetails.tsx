@@ -110,20 +110,20 @@ const BankDetails = () => {
                 "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/BranchesFilter",
             })
           }
-          size={1.8}
+          size={2.2}
           lineHeight={24}
           font="semiBold"
         >
           {"Bank Name"}
         </CText>
         <Spacer height={2} />
-        <CText size={1.6} lineHeight={24} font="medium">
+        <CText size={2} lineHeight={24} font="medium">
           {
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam porta eros non urna congue,"
           }
         </CText>
         <Spacer height={2} />
-        <CText size={1.8} lineHeight={24} font="semiBold">
+        <CText size={2.2} lineHeight={24} font="semiBold">
           {"Branches"}
         </CText>
         <Spacer height={1} />

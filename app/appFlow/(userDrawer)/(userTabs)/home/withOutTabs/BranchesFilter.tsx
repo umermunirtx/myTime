@@ -102,7 +102,13 @@ const BranchesFilter = () => {
         backIcon={true}
         leftIcons={true}
         centerIcons={true}
-        centerTitle={"Filters"}
+        centerTitle={"   Filters"}
+        rightText="Reset"
+        rightTextStyle={styles.filterText}
+        rightIcons
+        onPressRightText={() => {
+          setSliderValues([0, 0]);
+        }}
       />
       <MainWrapper
         showButton
@@ -182,14 +188,14 @@ const BranchesFilter = () => {
                 }}
               />
             </View>
-            <CText font="medium" size={1.6} lineHeight={24}>
+            <CText font="medium" size={2} lineHeight={24}>
               {item.label}
             </CText>
           </View>
         ))}
 
         <Spacer height={2} />
-        <CText font="semiBold" size={1.6} lineHeight={24}>
+        <CText font="semiBold" size={2} lineHeight={24}>
           {"Distance"}
         </CText>
         <Spacer height={5} />
@@ -276,5 +282,11 @@ const createStyles = (
       fontSize: responsiveFontSize(1.6),
       // fontFamily: FontFamily.NunitoBold,
       color: "#000",
+    },
+    filterText: {
+      fontSize: responsiveFontSize(2),
+      fontFamily: FontFamily.appSemiBold,
+      color: colors.primaryThemeColor,
+      lineHeight: 24,
     },
   });

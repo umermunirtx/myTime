@@ -83,18 +83,18 @@ const createStyles = (
     },
     title: {
       fontFamily: FontFamily.appSemiBold,
-      fontSize: responsiveFontSize(1.6),
+      fontSize: responsiveFontSize(2),
       color: colors.textBlackColor,
     },
     date: {
       fontFamily: FontFamily.appRegular,
-      fontSize: responsiveFontSize(1.6),
+      fontSize: responsiveFontSize(2),
       color: "#26272C",
       lineHeight: 21,
     },
     description: {
       fontFamily: FontFamily.appRegular,
-      fontSize: responsiveFontSize(1.4),
+      fontSize: responsiveFontSize(1.8),
       color: "#26272C",
       lineHeight: 21,
       marginTop: wp(2),

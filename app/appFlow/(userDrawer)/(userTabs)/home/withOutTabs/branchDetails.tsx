@@ -105,7 +105,7 @@ const BranchDetails = () => {
         centerTitle={"Branch Detail"}
       />
       <MainWrapper colors={colors}>
-        <CText font="bold" lineHeight={27} size={1.8}>
+        <CText font="bold" lineHeight={27} size={2.2}>
           {"Orange Bank – Downtown"}
         </CText>
         <Spacer height={1} />
@@ -121,10 +121,11 @@ const BranchDetails = () => {
             style={{
               height: responsiveHeight(2.5),
               width: responsiveHeight(2.5),
+              alignSelf: "flex-start",
             }}
           />
-          <CText color={colors.grey} font="semiBold" lineHeight={24} size={1.8}>
-            {"123 Main Street, Downtown • 2.5 km away"}
+          <CText color={colors.grey} font="semiBold" lineHeight={24} size={2.2}>
+            {"123 Main Street, Downtown • 2.5 km\naway"}
           </CText>
         </View>
         <Spacer height={2} />
@@ -139,7 +140,7 @@ const BranchDetails = () => {
           }}
         />
         <Spacer height={2} />
-        <CText font="semiBold" lineHeight={27} size={1.8}>
+        <CText font="semiBold" lineHeight={27} size={2.2}>
           {"Services"}
         </CText>
         <Spacer height={1} />
@@ -171,17 +172,17 @@ const BranchDetails = () => {
                   width: responsiveHeight(2.8),
                 }}
               />
-              <CText font="semiBold" lineHeight={27} size={1.8}>
+              <CText font="semiBold" lineHeight={27} size={2.2}>
                 {item?.title}
               </CText>
             </View>
           )}
         />
         <Spacer height={2} />
-        <CText font="semiBold" lineHeight={27} size={1.8}>
+        <CText font="semiBold" lineHeight={27} size={2.7}>
           {"Working Hours"}
         </CText>
-        <Spacer height={1} />
+        <Spacer height={2} />
         <FlatList
           keyExtractor={(item, index) => index.toString()}
           data={hours}
@@ -190,19 +191,19 @@ const BranchDetails = () => {
               style={{
                 flexDirection: "row",
                 justifyContent: "space-between",
-                marginBottom: wp(2),
+                marginBottom: wp(3),
                 alignItems: "center",
                 backgroundColor: colors.background,
               }}
             >
-              <CText font="semiBold" lineHeight={24} size={1.6}>
+              <CText font="semiBold" lineHeight={24} size={2.5}>
                 {item?.day}
               </CText>
               <CText
                 font="medium"
                 color={colors.grey1}
                 lineHeight={27}
-                size={1.6}
+                size={2.5}
               >
                 {item?.time}
               </CText>
@@ -221,12 +222,13 @@ const BranchDetails = () => {
             router.navigate({
               pathname:
                 "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/BookTicket",
+              params: { later: "false" },
             });
           }}
           changeMainContainerStyle={{ width: wp(45) }}
           colors={colors}
         >
-          Book for Know
+          BOOK FOR NOW
         </Button>
         <Button
           lablelStyle={{ color: colors.textBlackColor }}
@@ -235,8 +237,15 @@ const BranchDetails = () => {
             width: wp(45),
           }}
           colors={colors}
+          onPress={() => {
+            router.navigate({
+              pathname:
+                "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/BookTicket",
+              params: { later: "true" },
+            });
+          }}
         >
-          book for later
+          BOOK FOR LATER
         </Button>
       </View>
     </ParentWrapper>

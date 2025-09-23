@@ -4,6 +4,7 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import React, { memo } from "react";
 import {
+  ImageSourcePropType,
   StatusBar,
   StyleSheet,
   Text,
@@ -21,6 +22,7 @@ interface ThemeColors {
   grey: string;
   redColor: string;
   offWhite: string;
+  background?: string; // added background for safety
 }
 
 interface HeaderProps {
@@ -53,6 +55,15 @@ interface HeaderProps {
   onPressSetting?: () => void;
   showWelcomeBack?: boolean;
   backIconStyle?: object;
+
+  // --- New Props for Generic Right Icon/Text ---
+  rightIconSource?: ImageSourcePropType;
+  onPressRightIcon?: () => void;
+  rightIconStyle?: object;
+  rightText?: string;
+  onPressRightText?: () => void;
+  rightTextStyle?: object;
+  // ------------------------------------------
 }
 
 const Header: React.FC<HeaderProps> = (props) => {
@@ -73,35 +84,15 @@ const Header: React.FC<HeaderProps> = (props) => {
     centerTitle,
     rightIcons,
     spaceOnRightSideWhenNoIcons,
-    notificationIcon,
-    OnPressNotificationIcon,
     absoluteHeader,
     reverseAllHeaderColor,
-    threeDotsIcon,
-    onPressThreeDots,
-    shareIcon,
-    onPressShare,
-    downloadIcon,
-    settingIcon,
-    onPressSetting,
-    showWelcomeBack,
     backIconStyle,
   } = props;
+
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-
-  // closing the drawer after opening it and coming back from the screen
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     setTimeout(() => {
-  //       navigation.dispatch(DrawerActions?.closeDrawer());
-  //     }, 400);
-  //   }, [navigation])
-  // );
-
-  // made it call on somehting to open the drawer
-  // navigation.dispatch(DrawerActions.openDrawer())
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
+
   const styles = createStyles(
     colors,
     windowWidth,
@@ -143,6 +134,8 @@ const Header: React.FC<HeaderProps> = (props) => {
         translucent={true}
         backgroundColor={statusBarBackgroundColor || colors.white}
       />
+
+      {/* Left Section */}
       {!hideHeader && leftIcons && !inVisibleHeader ? (
         <View style={styles.flexView}>
           {backIcon && (
@@ -159,57 +152,69 @@ const Header: React.FC<HeaderProps> = (props) => {
               />
             </TouchableOpacity>
           )}
+
           {userProfile && (
             <View style={styles.userProfileContainer}>
-              {/* <Image source={appImages.dummyImage} contentFit='cover'  style={styles.headerUserImage} /> */}
               <View style={styles.userProfileTextContainer}>
-                <View style={[styles.flexView, { gap: wp(50) }]}>
+                <View
+                  style={[
+                    styles.flexView,
+                    { flexDirection: "column", alignItems: "flex-start" },
+                  ]}
+                >
                   <Text style={styles.name}>Hello Sarah</Text>
-                  {notificationIcon && (
-                    <TouchableOpacity
-                      activeOpacity={0.7}
-                      onPress={OnPressNotificationIcon}
-                    >
-                      <Image
-                        source={appImages.notificationIcon}
-                        contentFit="contain"
-                        style={styles.notificationIcon}
-                      />
-                    </TouchableOpacity>
-                  )}
+                  <Text style={styles.descirption}>
+                    {"Book your queue tickets anytime, anywhere."}
+                  </Text>
                 </View>
-                <Text style={styles.descirption}>
-                  {"Book your queue tickets anytime, anywhere."}
-                </Text>
               </View>
             </View>
           )}
         </View>
       ) : (
-        <View style={{ width: wp(spaceOnLeftSideWhenNoIcons || 8) }}></View>
+        <View style={{ width: wp(spaceOnLeftSideWhenNoIcons || 8) }} />
       )}
 
+      {/* Center Section */}
       {!hideHeader && centerIcons && !inVisibleHeader && (
         <View>
           <Text style={styles.centerTitle}>{centerTitle}</Text>
         </View>
       )}
 
+      {/* Right Section */}
       {!hideHeader && rightIcons && !inVisibleHeader ? (
         <View style={styles.flexView}>
-          {/* { notificationIcon &&
-                <TouchableOpacity activeOpacity={0.7} onPress={OnPressNotificationIcon}>
-                 <Image source={appImages.notificationIcon} contentFit='contain'  style={styles.notificationIcon} />
-                 <View style={styles.notificationBadgeContainer} >
-                 <View style={styles.notificationBadge} >
-                  <Text style={styles.notificationBadgeText} >1</Text>
-                 </View>
-                 </View>
-                </TouchableOpacity>
-              } */}
+          {/* --- Right Text --- */}
+          {props.rightText && (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={props.onPressRightText}
+              style={{ marginLeft: wp(2) }}
+            >
+              <Text style={[styles.rightText, props.rightTextStyle]}>
+                {props.rightText}
+              </Text>
+            </TouchableOpacity>
+          )}
+
+          {/* --- Right Icon --- */}
+          {props.rightIconSource && (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={props.onPressRightIcon}
+              style={{ marginLeft: wp(2) }}
+            >
+              <Image
+                source={props.rightIconSource}
+                contentFit="contain"
+                style={[styles.rightIcon, props.rightIconStyle]}
+              />
+            </TouchableOpacity>
+          )}
         </View>
       ) : (
-        <View style={{ width: wp(spaceOnRightSideWhenNoIcons || 8) }}></View>
+        <View style={{ width: wp(spaceOnRightSideWhenNoIcons || 8) }} />
       )}
     </View>
   );
@@ -249,9 +254,11 @@ const createStyles = (
     userProfileContainer: {
       flexDirection: "row",
       alignItems: "center",
+      justifyContent: "space-between",
     },
     userProfileTextContainer: {
-      marginLeft: wp(3),
+      flexDirection: "row",
+      justifyContent: "space-between",
     },
     name: {
       fontSize: responsiveFontSize(2.2),
@@ -266,10 +273,10 @@ const createStyles = (
       lineHeight: 24,
     },
     centerTitle: {
-      fontSize: responsiveFontSize(1.8),
+      fontSize: responsiveFontSize(2.5),
       fontFamily: FontFamily.appSemiBold,
       color: reverseAllHeaderColor || colors.dark,
-      lineHeight: 27,
+      lineHeight: 30,
     },
     notificationIcon: {
       width: wp(6),
@@ -284,8 +291,6 @@ const createStyles = (
       height: wp(4.5),
       borderRadius: wp(2.5),
       backgroundColor: colors.white,
-      // borderWidth:wp(0.1),
-      // borderColor:colors.grey,
       justifyContent: "center",
       alignItems: "center",
     },
@@ -321,6 +326,16 @@ const createStyles = (
       width: wp(6),
       height: wp(6),
       tintColor: reverseAllHeaderColor || colors.dark,
+    },
+    rightIcon: {
+      width: wp(6),
+      height: wp(6),
+      tintColor: reverseAllHeaderColor || colors.dark,
+    },
+    rightText: {
+      fontSize: responsiveFontSize(1.8),
+      fontFamily: FontFamily.appSemiBold,
+      color: reverseAllHeaderColor || colors.dark,
     },
   });
 

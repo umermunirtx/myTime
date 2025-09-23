@@ -57,7 +57,7 @@ const TicketDetails = () => {
         centerTitle={"Ticket Details"}
       />
       <MainWrapper colors={colors}>
-        <CText font="bold" lineHeight={27} size={1.8}>
+        <CText font="bold" lineHeight={27} size={2.2}>
           {"Orange Bank – Downtown"}
         </CText>
         <Spacer height={1} />
@@ -75,8 +75,8 @@ const TicketDetails = () => {
               width: responsiveHeight(2.5),
             }}
           />
-          <CText color={colors.grey} font="semiBold" lineHeight={24} size={1.8}>
-            {"123 Main Street, Downtown • 2.5 km away"}
+          <CText color={colors.grey} font="semiBold" lineHeight={24} size={2.2}>
+            {"123 Main Street, Downtown • 2.5 km\naway"}
           </CText>
         </View>
         <Spacer height={2} />
@@ -91,15 +91,15 @@ const TicketDetails = () => {
           }}
         />
         <Spacer height={2} />
-        <CText font="semiBold" lineHeight={27} size={1.8}>
+        <CText font="semiBold" lineHeight={27} size={2.2}>
           {"Services"}
         </CText>
         <Spacer height={2} />
-        <CText color={colors.grey1} font="semiBold" lineHeight={27} size={1.8}>
+        <CText color={colors.grey1} font="semiBold" lineHeight={27} size={2.2}>
           {"Account Opening"}
         </CText>
         <Spacer height={2} />
-        <CText font="semiBold" lineHeight={27} size={1.8}>
+        <CText font="semiBold" lineHeight={27} size={2.2}>
           {"Queue Status"}
         </CText>
         <Spacer height={2} />
@@ -129,7 +129,7 @@ const TicketDetails = () => {
               },
             ]}
           >
-            <CText font="semiBold" lineHeight={24} size={1.6}>
+            <CText font="semiBold" lineHeight={24} size={2}>
               {"Ticket Number"}
             </CText>
 
@@ -137,7 +137,7 @@ const TicketDetails = () => {
               color={colors.secondaryThemeColor}
               font="bold"
               lineHeight={27}
-              size={1.6}
+              size={2}
             >
               {"A021"}
             </CText>
@@ -152,16 +152,11 @@ const TicketDetails = () => {
               },
             ]}
           >
-            <CText font="semiBold" lineHeight={24} size={1.6}>
+            <CText font="semiBold" lineHeight={24} size={2}>
               {"Queue Position"}
             </CText>
 
-            <CText
-              color={colors.grey1}
-              font="medium"
-              lineHeight={27}
-              size={1.6}
-            >
+            <CText color={colors.grey1} font="medium" lineHeight={27} size={2}>
               {isCompleted == "true" ? "Service Complete" : "4 People Ahead"}
             </CText>
           </View>
@@ -177,7 +172,7 @@ const TicketDetails = () => {
                   },
                 ]}
               >
-                <CText font="semiBold" lineHeight={24} size={1.6}>
+                <CText font="semiBold" lineHeight={24} size={2}>
                   {"Estimated Wait"}
                 </CText>
 
@@ -185,7 +180,7 @@ const TicketDetails = () => {
                   color={colors.grey1}
                   font="medium"
                   lineHeight={27}
-                  size={1.6}
+                  size={2}
                 >
                   {"12-15 minutes"}
                 </CText>
@@ -200,7 +195,7 @@ const TicketDetails = () => {
                   },
                 ]}
               >
-                <CText font="semiBold" lineHeight={24} size={1.6}>
+                <CText font="semiBold" lineHeight={24} size={2}>
                   {"Current Ticket Serving"}
                 </CText>
 
@@ -208,7 +203,7 @@ const TicketDetails = () => {
                   color={colors.grey1}
                   font="medium"
                   lineHeight={27}
-                  size={1.6}
+                  size={2}
                 >
                   {"A015"}
                 </CText>
@@ -224,7 +219,7 @@ const TicketDetails = () => {
                 },
               ]}
             >
-              <CText font="semiBold" lineHeight={24} size={1.6}>
+              <CText font="semiBold" lineHeight={24} size={2}>
                 {"Completion Time:"}
               </CText>
 
@@ -232,7 +227,7 @@ const TicketDetails = () => {
                 color={colors.grey1}
                 font="medium"
                 lineHeight={27}
-                size={1.6}
+                size={2}
               >
                 {"August 7, 2025 at 2:30 PM"}
               </CText>
@@ -254,20 +249,10 @@ const TicketDetails = () => {
                 },
               ]}
             >
-              <CText
-                color={colors.white}
-                font="bold"
-                lineHeight={24}
-                size={1.6}
-              >
+              <CText color={colors.white} font="bold" lineHeight={24} size={2}>
                 {"Approximate time"}
               </CText>
-              <CText
-                color={colors.white}
-                font="bold"
-                lineHeight={27}
-                size={1.6}
-              >
+              <CText color={colors.white} font="bold" lineHeight={27} size={2}>
                 {"2:40PM"}
               </CText>
             </View>
@@ -284,20 +269,10 @@ const TicketDetails = () => {
                 },
               ]}
             >
-              <CText
-                color={colors.white}
-                font="bold"
-                lineHeight={24}
-                size={1.6}
-              >
+              <CText color={colors.white} font="bold" lineHeight={24} size={2}>
                 {"Current Number"}
               </CText>
-              <CText
-                color={colors.white}
-                font="bold"
-                lineHeight={27}
-                size={1.6}
-              >
+              <CText color={colors.white} font="bold" lineHeight={27} size={2}>
                 {"A010"}
               </CText>
             </View>
@@ -310,7 +285,7 @@ const TicketDetails = () => {
               color={colors.primaryThemeColor}
               font="semiBold"
               lineHeight={20}
-              size={2}
+              size={2.5}
             >
               {"Cancel Ticket"}
             </CText>

@@ -60,6 +60,8 @@ const appImages = {
   finance: require("../../assets/images/finance.png"),
   tick: require("../../assets/images/tick.png"),
   pin: require("../../assets/images/pin.png"),
+  filter: require("../../assets/images/filter.png"),
+  camerIcon1: require("../../assets/images/camerIcon1.png"),
 };
 
 export { appImages };

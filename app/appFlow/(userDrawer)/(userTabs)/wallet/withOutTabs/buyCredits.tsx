@@ -1,4 +1,4 @@
-import { Description, Header, MainWrapper, ParentWrapper } from "@/components";
+import { Header, MainWrapper, ParentWrapper } from "@/components";
 import AppModal from "@/components/appModal";
 import CText from "@/components/CText";
 import InputField from "@/components/inputField";
@@ -68,10 +68,12 @@ const BuyCredits = () => {
           }, 1000);
         }}
       >
-        <Description
-          text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
-          colors={colors}
-        />
+        <CText font="medium" lineHeight={24} size={2}>
+          {
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget pharetra arcu. Phasellus leo ."
+          }
+        </CText>
+        <Spacer height={2} />
         <View
           style={[
             globalStyles.justifyContentSpaceBetween,
@@ -84,24 +86,24 @@ const BuyCredits = () => {
             },
           ]}
         >
-          <CText font="bold" lineHeight={27} size={1.8}>
+          <CText font="bold" lineHeight={27} size={2.2}>
             {"My Points"}
           </CText>
           <CText
             color={colors.primaryThemeColor}
             font="bold"
             lineHeight={27}
-            size={1.8}
+            size={2}
           >
             {"300"}
           </CText>
         </View>
         <Spacer height={2} />
-        <CText font="bold" lineHeight={30} size={2}>
+        <CText font="bold" lineHeight={30} size={2.5}>
           {"Buy Coins"}
         </CText>
         <Spacer height={2} />
-        <CText lineHeight={24} size={1.6}>
+        <CText lineHeight={24} size={2}>
           {"1$ is equal to 10 Points."}
         </CText>
         <Spacer height={2} />
@@ -123,7 +125,7 @@ const BuyCredits = () => {
             font="bold"
             color={colors.primaryThemeColor}
             lineHeight={30}
-            size={2}
+            size={2.5}
           >
             {"You will receive 100 coins"}
           </CText>

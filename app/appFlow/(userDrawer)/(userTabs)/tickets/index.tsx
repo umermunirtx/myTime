@@ -123,7 +123,7 @@ const index = () => {
               color={activeTab == "1" ? colors.white : colors.textBlackColor}
               font="semiBold"
               lineHeight={24}
-              size={1.6}
+              size={2}
             >
               Active Tickets
             </CText>
@@ -149,7 +149,7 @@ const index = () => {
               color={activeTab == "2" ? colors.white : colors.textBlackColor}
               font="semiBold"
               lineHeight={24}
-              size={1.6}
+              size={2}
             >
               Past Tickets
             </CText>
@@ -217,7 +217,7 @@ const index = () => {
                     />
                   </View>
 
-                  <CText font="semiBold" lineHeight={24} size={1.8}>
+                  <CText font="semiBold" lineHeight={24} size={2.2}>
                     {item?.ticketNumber}
                   </CText>
                 </View>
@@ -234,7 +234,7 @@ const index = () => {
                       color={colors.primaryThemeColor}
                       font="semiBold"
                       lineHeight={24}
-                      size={1.6}
+                      size={2}
                     >
                       {item?.time}
                     </CText>
@@ -244,7 +244,7 @@ const index = () => {
                     color={colors.primaryThemeColor}
                     font="semiBold"
                     lineHeight={24}
-                    size={1.6}
+                    size={2}
                   >
                     {"Completed"}
                   </CText>
@@ -269,7 +269,7 @@ const index = () => {
                   color={colors.grey}
                   font="semiBold"
                   lineHeight={24}
-                  size={1.8}
+                  size={2.2}
                 >
                   {item?.title}
                 </CText>
@@ -293,7 +293,7 @@ const index = () => {
                   color={colors.grey}
                   font="semiBold"
                   lineHeight={24}
-                  size={1.8}
+                  size={2.2}
                 >
                   {item?.address}
                 </CText>
@@ -317,7 +317,7 @@ const index = () => {
                   color={colors.grey}
                   font="semiBold"
                   lineHeight={24}
-                  size={1.8}
+                  size={2.2}
                 >
                   {item?.dateTime}
                 </CText>
@@ -341,7 +341,7 @@ const index = () => {
                   color={colors.grey}
                   font="semiBold"
                   lineHeight={24}
-                  size={1.8}
+                  size={2.2}
                 >
                   {item?.people}
                 </CText>

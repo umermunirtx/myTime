@@ -61,7 +61,7 @@ const BankCard: React.FC<BankCardProps> = memo(
       <Pressable onPress={onPress} style={styles.card}>
         <Image source={image} style={styles.image} />
         <View style={styles.content}>
-          <CText font="semiBold" size={2} style={styles.name}>
+          <CText font="semiBold" size={2.5} style={styles.name}>
             {title}
           </CText>
 
@@ -73,7 +73,7 @@ const BankCard: React.FC<BankCardProps> = memo(
               />
               <CText
                 font="semiBold"
-                size={1.8}
+                size={2.2}
                 lineHeight={24}
                 color={colors.grey}
               >
@@ -88,7 +88,7 @@ const BankCard: React.FC<BankCardProps> = memo(
               />
               <CText
                 font="semiBold"
-                size={1.8}
+                size={2.2}
                 lineHeight={24}
                 color={colors.grey2}
               >
@@ -106,14 +106,14 @@ const BankCard: React.FC<BankCardProps> = memo(
               <CText
                 font="semiBold"
                 lineHeight={24}
-                size={1.8}
+                size={2.2}
                 color={colors.grey}
               >
                 {status}
               </CText>
             </View>
           ) : (
-            <CText font="medium" size={1.4} lineHeight={21} color={colors.grey}>
+            <CText font="medium" size={1.8} lineHeight={21} color={colors.grey}>
               {description}
             </CText>
           )}
@@ -141,11 +141,11 @@ const createStyles = (colors: ThemeColors, wp: (val: number) => number) =>
       alignItems: "center",
       marginBottom: wp(3),
       // box-shadow: 0px 0px 2px 0px #00000066;
-      elevation: 2, // for Android
+      elevation: 1, // for Android
       shadowColor: "#000000",
       shadowOffset: { width: 0, height: 0 },
       shadowOpacity: 0.4,
-      shadowRadius: 2,
+      shadowRadius: 1,
     },
     image: {
       height: wp(20),

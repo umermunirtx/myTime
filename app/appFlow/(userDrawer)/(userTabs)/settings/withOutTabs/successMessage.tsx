@@ -2,11 +2,9 @@ import { FontFamily } from "@/constants/Fonts";
 import { appImages, useOrientation, useTheme } from "@/services";
 import { Image } from "expo-image";
 import { router, useFocusEffect } from "expo-router";
-import React, { useCallback } from "react";
+import React, { useCallback, useMemo } from "react";
 import { StatusBar, StyleSheet, Text, View } from "react-native";
 import { responsiveFontSize } from "react-native-responsive-dimensions";
-
-import { useSelector } from "react-redux";
 
 interface ThemeColors {
   primaryThemeColor: string;
@@ -15,17 +13,12 @@ interface ThemeColors {
 }
 
 const SuccessMessage: React.FC = () => {
-  const userInfo = useSelector((state: any) => state.userData);
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
-  const { user, isSurvey } = useSelector((state: any) => state.userData);
+
   const { colors, theme } = useTheme();
-  const styles = createStyles(
-    colors,
-    windowWidth,
-    windowHeight,
-    isPortrait,
-    wp,
-    hp
+  const styles = useMemo(
+    () => createStyles(colors, windowWidth, windowHeight, isPortrait, wp, hp),
+    [colors, windowWidth, windowHeight, isPortrait, wp, hp]
   );
 
   useFocusEffect(

@@ -80,7 +80,16 @@ const Wallet = () => {
         backIcon={true}
         leftIcons={false}
         centerIcons
-        centerTitle={"Wallet"}
+        centerTitle={"            Wallet"}
+        rightText="Buy Credits"
+        rightTextStyle={styles.rightHeader}
+        rightIcons
+        onPressRightText={() => {
+          router.navigate({
+            pathname:
+              "/appFlow/(userDrawer)/(userTabs)/wallet/withOutTabs/buyCredits",
+          });
+        }}
       />
       <MainWrapper colors={colors}>
         <View
@@ -96,20 +105,11 @@ const Wallet = () => {
           ]}
         >
           <View>
-            <CText
-              onPress={() => {
-                router.navigate({
-                  pathname:
-                    "/appFlow/(userDrawer)/(userTabs)/wallet/withOutTabs/buyCredits",
-                });
-              }}
-              font="semiBold"
-              lineHeight={27}
-              size={1.8}
-            >
+            <CText font="semiBold" lineHeight={27} size={2.2}>
               {"Current Balance"}
             </CText>
-            <CText font="semiBold" lineHeight={27} size={2.2}>
+            <Spacer height={0.5} />
+            <CText font="semiBold" lineHeight={27} size={2.7}>
               {"40 Credits"}
             </CText>
           </View>
@@ -123,7 +123,7 @@ const Wallet = () => {
           />
         </View>
         <Spacer height={2} />
-        <CText font="semiBold" lineHeight={27} size={1.8}>
+        <CText font="semiBold" lineHeight={27} size={2.2}>
           {"Credits Usage"}
         </CText>
         <Spacer height={2} />
@@ -168,14 +168,14 @@ const Wallet = () => {
                   }}
                 />
                 <View>
-                  <CText font="semiBold" lineHeight={24} size={1.8}>
+                  <CText font="semiBold" lineHeight={24} size={2.2}>
                     {item?.title}
                   </CText>
                   <CText
                     color={colors.grey}
                     font="semiBold"
                     lineHeight={24}
-                    size={1.6}
+                    size={2}
                   >
                     {item?.status}
                   </CText>
@@ -183,7 +183,7 @@ const Wallet = () => {
                     color={colors.grey}
                     font="semiBold"
                     lineHeight={24}
-                    size={1.6}
+                    size={2}
                   >
                     {item?.date}
                   </CText>
@@ -193,7 +193,7 @@ const Wallet = () => {
                 color={colors.primaryThemeColor}
                 font="bold"
                 lineHeight={27}
-                size={1.8}
+                size={2.2}
                 style={{ alignSelf: "flex-end" }}
               >
                 {item?.credits}
@@ -239,5 +239,10 @@ const createStyles = (
       paddingVertical: wp(4),
       flexDirection: "row",
       borderRadius: wp(2),
+    },
+    rightHeader: {
+      fontFamily: FontFamily.appSemiBold,
+      fontSize: responsiveFontSize(2),
+      color: colors.primaryThemeColor,
     },
   });

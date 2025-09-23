@@ -14,6 +14,7 @@ import {
   View,
 } from "react-native";
 import { responsiveFontSize } from "react-native-responsive-dimensions";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useDispatch, useSelector } from "react-redux";
 
 interface ThemeColors {
@@ -74,14 +75,15 @@ const support = () => {
   const { colors } = useTheme();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState("");
-
+  const { bottom } = useSafeAreaInsets();
   const styles = createStyles(
     colors,
     windowWidth,
     windowHeight,
     isPortrait,
     wp,
-    hp
+    hp,
+    bottom
   );
 
   const handleSend = () => {
@@ -109,7 +111,7 @@ const support = () => {
       >
         {!isUser && (
           <View style={styles.timeStamp}>
-            <CText size={1.5} color={colors.grey2} style={styles.timeText}>
+            <CText size={2} color={colors.grey2} style={styles.timeText}>
               {item.time}
             </CText>
           </View>
@@ -120,10 +122,7 @@ const support = () => {
             isUser ? styles.userBubble : styles.agentBubble,
           ]}
         >
-          <CText
-            size={1.7}
-            color={isUser ? colors.white : colors.textBlackColor}
-          >
+          <CText size={2} color={isUser ? colors.white : colors.textBlackColor}>
             {item.text}
           </CText>
         </View>
@@ -152,6 +151,7 @@ const support = () => {
         backIcon={true}
         leftIcons={true}
         centerTitle="Customer Support"
+        centerIcons
       />
       <FlatList
         data={messages}
@@ -164,7 +164,7 @@ const support = () => {
       {/* Input Box */}
       <View style={styles.inputContainer}>
         <Image
-          source={appImages.cameraIcon} // replace with your own avatar or placeholder
+          source={appImages.cameraIcon1} // replace with your own avatar or placeholder
           style={styles.avatar}
         />
         <TextInput
@@ -193,11 +193,14 @@ const createStyles = (
   windowHeight: number,
   isPortrait: boolean,
   wp: (percentage: number) => number,
-  hp: (percentage: number) => number
+  hp: (percentage: number) => number,
+  bottom: number
 ) =>
   StyleSheet.create({
     flex1: {
       flex: 1,
+      marginBottom: bottom,
+      backgroundColor: colors.background,
     },
     chatContainer: {
       padding: wp(4),
@@ -238,13 +241,14 @@ const createStyles = (
       flexDirection: "row",
       alignItems: "center",
       padding: wp(3),
-      borderTopWidth: 1,
+      marginHorizontal: wp(2),
+      borderRadius: wp(2),
       borderColor: colors.grey,
-      backgroundColor: colors.agentBubble,
+      backgroundColor: colors.otpBackground,
     },
     input: {
       flex: 1,
-      fontSize: responsiveFontSize(1.8),
+      fontSize: responsiveFontSize(2.2),
       fontFamily: FontFamily.appLight,
       marginLeft: wp(2),
       marginRight: wp(2),
@@ -252,9 +256,8 @@ const createStyles = (
       paddingVertical: wp(1),
     },
     avatar: {
-      width: wp(8),
-      height: wp(8),
-      borderRadius: wp(4),
+      width: wp(6),
+      height: wp(6),
     },
     sendButton: {
       padding: wp(1),

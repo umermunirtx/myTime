@@ -98,6 +98,7 @@ const Button: React.FC<ButtonProps> = ({
           style={[
             styles.label,
             {
+              textTransform: "uppercase",
               color: transparentWithJustBorder
                 ? colors.primaryThemeColor
                 : colors.white,
@@ -141,6 +142,7 @@ const createStyles = (
     label: {
       fontFamily: FontFamily.appSemiBold,
       fontSize: responsiveFontSize(2),
+
       // lineHeight: wp(28),
     },
   });

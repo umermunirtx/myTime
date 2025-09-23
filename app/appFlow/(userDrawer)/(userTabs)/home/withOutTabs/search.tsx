@@ -97,7 +97,15 @@ const Search = () => {
         leftIcons={true}
         centerIcons={true}
         centerTitle={"Search"}
-        rightIcons={appImages.apple}
+        rightIconSource={appImages.filter}
+        rightIconStyle={styles.filterIcon}
+        rightIcons
+        onPressRightIcon={() => {
+          router.navigate({
+            pathname:
+              "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/filter",
+          });
+        }}
       />
       <MainWrapper colors={colors}>
         <InputField
@@ -113,7 +121,7 @@ const Search = () => {
               onPress={() => {
                 router.navigate({
                   pathname:
-                    "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/filter",
+                    "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/branchDetails",
                 });
               }}
               item={item}
@@ -159,5 +167,9 @@ const createStyles = (
       paddingVertical: wp(4),
       flexDirection: "row",
       borderRadius: wp(2),
+    },
+    filterIcon: {
+      width: wp(6),
+      height: wp(6),
     },
   });

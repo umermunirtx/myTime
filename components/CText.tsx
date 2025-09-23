@@ -36,7 +36,7 @@ interface CTextProps extends RNTextProps {
 
 const CText: React.FC<CTextProps> = ({
   font = "regular",
-  size = 1.6,
+  size = 2,
   color,
   lineHeight,
   style,

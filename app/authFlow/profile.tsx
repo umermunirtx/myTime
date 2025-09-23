@@ -81,13 +81,16 @@ const Profile = () => {
         leftIcons={true}
         backIcon={true}
         changeHeaderView={{ backgroundColor: colors.primaryThemeColor }}
+        backIconStyle={{ tintColor: colors.white }}
       />
 
       <View style={{ marginHorizontal: wp(4) }}>
-        <CText size={2.4} font="extraBold" lineHeight={36} color={colors.white}>
+        <Spacer height={2} />
+        <CText size={3} font="extraBold" lineHeight={36} color={colors.white}>
           {"Create Your Profile"}
         </CText>
-        <CText size={1.6} font="bold" lineHeight={24} color={colors.white}>
+        <Spacer height={1} />
+        <CText size={2} font="bold" lineHeight={24} color={colors.white}>
           {
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vitae mattis enim"
           }

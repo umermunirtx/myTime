@@ -117,7 +117,9 @@ const Home = () => {
         rightIcons={true}
         notificationIcon={true}
         changeHeaderView={{ backgroundColor: colors.primaryThemeColor }}
-        OnPressNotificationIcon={() => {
+        rightIconSource={appImages.notificationIcon}
+        rightIconStyle={styles.rightIcon}
+        onPressRightIcon={() => {
           router.navigate(
             "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/notification"
           );
@@ -138,7 +140,7 @@ const Home = () => {
           }}
         />
         <Spacer height={2} />
-        <CText font="semiBold" lineHeight={30} size={2}>
+        <CText font="semiBold" lineHeight={30} size={2.5}>
           {"Services"}
         </CText>
         <Spacer height={2} />
@@ -161,7 +163,7 @@ const Home = () => {
                 style={{ marginRight: wp(3) }}
                 font="medium"
                 lineHeight={27}
-                size={1.8}
+                size={2.2}
               >
                 {item.title}
               </CText>
@@ -169,7 +171,7 @@ const Home = () => {
           )}
         />
         <Spacer height={2} />
-        <CText font="semiBold" lineHeight={30} size={2}>
+        <CText font="semiBold" lineHeight={30} size={2.5}>
           {"Upcoming Ticket"}
         </CText>
         <Spacer height={2} />
@@ -225,7 +227,7 @@ const Home = () => {
                 />
               </View>
 
-              <CText font="semiBold" lineHeight={24} size={1.8}>
+              <CText font="semiBold" lineHeight={24} size={2.2}>
                 {"A032"}
               </CText>
             </View>
@@ -245,7 +247,7 @@ const Home = () => {
                 width: responsiveHeight(2.5),
               }}
             />
-            <CText font="semiBold" lineHeight={24} size={1.8}>
+            <CText font="semiBold" lineHeight={24} size={2.2}>
               {"Orange Bank – Downtown"}
             </CText>
           </View>
@@ -264,8 +266,8 @@ const Home = () => {
                 width: responsiveHeight(2.5),
               }}
             />
-            <CText font="semiBold" lineHeight={24} size={1.6}>
-              {"123 Main Street, Downtown • 2.5 km away"}
+            <CText font="semiBold" lineHeight={24} size={2}>
+              {"123 Main Street, Downtown • 2.5 km\naway"}
             </CText>
           </View>
           <Spacer height={2} />
@@ -283,7 +285,7 @@ const Home = () => {
                 width: responsiveHeight(2.5),
               }}
             />
-            <CText font="medium" lineHeight={24} size={1.6}>
+            <CText font="medium" lineHeight={24} size={2}>
               {"Today , 2: 40 PM"}
             </CText>
           </View>
@@ -302,7 +304,7 @@ const Home = () => {
                 width: responsiveHeight(2.5),
               }}
             />
-            <CText font="semiBold" lineHeight={24} size={1.6}>
+            <CText font="semiBold" lineHeight={24} size={2}>
               {"4 People Ahead"}
             </CText>
           </View>
@@ -339,4 +341,11 @@ const createStyles = (
   isPortrait: boolean,
   wp: (percentage: number) => number,
   hp: (percentage: number) => number
-) => StyleSheet.create({});
+) =>
+  StyleSheet.create({
+    rightIcon: {
+      width: wp(6),
+      height: wp(6),
+      tintColor: colors.white,
+    },
+  });

@@ -74,10 +74,11 @@ const languages = () => {
         colors={colors}
       >
         <View style={{}}>
-          <CText size={2.4} font="extraBold" lineHeight={36}>
+          <CText size={3} font="extraBold" lineHeight={36}>
             {"Select Language"}
           </CText>
-          <CText size={1.6} font="bold" lineHeight={24}>
+          <Spacer height={1} />
+          <CText size={2} font="bold" lineHeight={24}>
             {
               "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus vitae mattis enim"
             }

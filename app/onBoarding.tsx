@@ -126,7 +126,8 @@ const OnBoarding = () => {
         <Text
           onPress={() => {
             setIndicator(1);
-            // router.navigate("/authFlow/signin");
+            dispatch(userSurveySave(true));
+            router.replace("/authFlow/languages");
           }}
           style={styles.skip}
         >

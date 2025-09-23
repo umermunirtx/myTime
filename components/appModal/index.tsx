@@ -92,10 +92,10 @@ const AppModal: React.FC<AppModalProps> = ({
                 resizeMode="contain"
               />
 
-              <CText lineHeight={24} size={1.6} font="medium">
+              <CText lineHeight={24} size={2} font="medium">
                 {title}
               </CText>
-              <Spacer height={1} />
+              <Spacer height={2} />
               <View
                 style={[
                   globalStyles.justifyContentSpaceBetween,
@@ -120,7 +120,7 @@ const AppModal: React.FC<AppModalProps> = ({
                     color={colors.white}
                     font="semiBold"
                     lineHeight={24}
-                    size={1.6}
+                    size={2}
                   >
                     YES
                   </CText>
@@ -143,7 +143,7 @@ const AppModal: React.FC<AppModalProps> = ({
                     color={colors.white}
                     font="semiBold"
                     lineHeight={24}
-                    size={1.6}
+                    size={2}
                   >
                     NO
                   </CText>
@@ -215,14 +215,14 @@ const createStyles = (
       marginBottom: wp(4),
     },
     title: {
-      fontSize: responsiveFontSize(2.4),
+      fontSize: responsiveFontSize(3),
       fontFamily: FontFamily.appBold,
       color: colors.dark,
       textAlign: "center",
       marginBottom: wp(5),
     },
     message: {
-      fontSize: responsiveFontSize(1.6),
+      fontSize: responsiveFontSize(2),
       fontFamily: FontFamily.appRegular,
       color: colors.textBlackLightColor,
       textAlign: "center",

@@ -2,7 +2,7 @@ import { Header, MainWrapper, ParentWrapper } from "@/components";
 import BankCard, { BankCardItem } from "@/components/bankCard";
 import { FontFamily } from "@/constants/Fonts";
 import { appImages, useOrientation, useTheme } from "@/services";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FlatList, StyleSheet } from "react-native";
 import { responsiveFontSize } from "react-native-responsive-dimensions";
 import { useDispatch, useSelector } from "react-redux";
@@ -65,13 +65,9 @@ const favourites = () => {
   const [favoritesData, setFavoritesData] =
     useState<BankCardItem[]>(mockBankData);
 
-  const styles = createStyles(
-    colors,
-    windowWidth,
-    windowHeight,
-    isPortrait,
-    wp,
-    hp
+  const styles = useMemo(
+    () => createStyles(colors, windowWidth, windowHeight, isPortrait, wp, hp),
+    [colors, windowWidth, windowHeight, isPortrait, wp, hp]
   );
 
   const handleFavoriteToggle = (toggledIndex: number) => {
@@ -95,6 +91,7 @@ const favourites = () => {
         backIcon={true}
         leftIcons={true}
         centerTitle="Favourites"
+        centerIcons
       />
       <MainWrapper colors={colors}>
         <FlatList
@@ -125,7 +122,6 @@ const createStyles = (
 ) =>
   StyleSheet.create({
     listContainer: {
-      paddingHorizontal: wp(4),
       paddingTop: wp(4),
     },
     forgotPassword: {

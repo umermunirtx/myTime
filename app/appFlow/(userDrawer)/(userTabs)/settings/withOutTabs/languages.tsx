@@ -63,6 +63,7 @@ const languages = () => {
         backIcon={true}
         leftIcons={true}
         centerTitle="Language"
+        centerIcons
       />
       <MainWrapper colors={colors}>
         <Description

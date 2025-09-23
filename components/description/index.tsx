@@ -23,7 +23,7 @@ const Description: React.FC<DescriptionProps> = ({
   colors,
   align = "left",
   marginBottom = 5,
-  fontSize = 1.6,
+  fontSize = 2,
   style,
   color = colors?.textBlackLightColor || "rgba(52, 52, 52, 1)",
 }) => {
