@@ -113,7 +113,6 @@ const languages = () => {
             keyExtractor={(item, index) => index?.toString()}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
-              marginHorizontal: wp(4),
               marginTop: wp(4),
               marginBottom: wp(20),
             }}

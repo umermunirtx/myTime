@@ -12,7 +12,9 @@ interface ThemeColors {
 
 const Splash: React.FC = () => {
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
-  const {user, isSurvey,userRole} = useSelector((state: any) => state.userData);
+  const { user, isSurvey, userRole } = useSelector(
+    (state: any) => state.userData
+  );
   const { colors, theme, setThemeManually } = useTheme();
   const styles = createStyles(
     colors,
@@ -36,22 +38,25 @@ const Splash: React.FC = () => {
       //     router.replace("/authFlow/accountType");
       //   }
       // } else {
-        router.replace("/onBoarding");
+      router.replace("/onBoarding");
       // }
     }, 3000);
-  
-    return () => clearTimeout(timeout); 
+
+    return () => clearTimeout(timeout);
   }, [isSurvey, user, router]);
-  
 
   return (
     <View style={styles.container}>
-       <StatusBar
+      <StatusBar
         translucent={true}
         backgroundColor={colors.transparent}
-        barStyle={theme=='dark' ? 'light-content' : 'dark-content'}
+        barStyle={theme == "dark" ? "light-content" : "dark-content"}
       />
-      <Image source={appImages.logo} contentFit='contain' style={styles.imageStyle} />
+      <Image
+        source={appImages.logo}
+        contentFit="contain"
+        style={styles.imageStyle}
+      />
     </View>
   );
 };
@@ -66,15 +71,15 @@ const createStyles = (
 ) =>
   StyleSheet.create({
     container: {
-      flex:1,
-      justifyContent: "center", 
+      flex: 1,
+      justifyContent: "center",
       alignItems: "center",
       backgroundColor: colors.white,
     },
-    imageStyle:{
-      width: wp(50) ,
+    imageStyle: {
+      width: wp(50),
       height: wp(50),
-    }
+    },
   });
 
 export default Splash;
