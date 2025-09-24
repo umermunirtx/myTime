@@ -1,8 +1,8 @@
-import { FontFamily } from '@/constants/Fonts';
-import { useOrientation } from '@/services';
-import React, { memo } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { responsiveFontSize } from 'react-native-responsive-dimensions';
+import { FontFamily } from "@/constants/Fonts";
+import { useOrientation } from "@/services";
+import React, { memo } from "react";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { responsiveFontSize } from "react-native-responsive-dimensions";
 
 interface SocialLoginItem {
   id: number;
@@ -14,7 +14,7 @@ interface ThemeColors {
   grey2: string;
   grey: string;
   inputFieldBackground: string;
-  primaryThemeColor: string;  
+  primaryThemeColor: string;
 }
 
 interface OrContinueWithProps {
@@ -24,21 +24,27 @@ interface OrContinueWithProps {
   sideTest: string;
 }
 
-const OrContinueWith: React.FC<OrContinueWithProps> = ({ colors, socialLoginArray,onPress, sideTest }) => {
+const OrContinueWith: React.FC<OrContinueWithProps> = ({
+  colors,
+  socialLoginArray,
+  onPress,
+  sideTest,
+}) => {
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const styles = createStyles(wp, hp, colors);
 
   return (
     <View style={styles.mainView}>
-     
       <View style={styles.container}>
-      <Text style={styles.text}>
-        {sideTest === 'Login' ? 'Don’t have an account ' : 'Already have an account '}
-        <Text style={styles.link} onPress={onPress}>
-         {sideTest}
+        <Text style={styles.text}>
+          {sideTest !== "Log In"
+            ? "Don’t have an account "
+            : "Already have an account "}
+          <Text style={styles.link} onPress={onPress}>
+            {sideTest}
+          </Text>
         </Text>
-      </Text>
-    </View>
+      </View>
 
       <View style={styles.orView}>
         <View style={styles.line}></View>
@@ -50,8 +56,16 @@ const OrContinueWith: React.FC<OrContinueWithProps> = ({ colors, socialLoginArra
 
       <View style={styles.socialLoginView}>
         {socialLoginArray.map((item, index) => (
-          <TouchableOpacity style={styles.iconView} onPress={item.onPress} key={index}>
-            <Image source={item.icon} resizeMode="contain" style={styles.icon} />
+          <TouchableOpacity
+            style={styles.iconView}
+            onPress={item.onPress}
+            key={index}
+          >
+            <Image
+              source={item.icon}
+              resizeMode="contain"
+              style={styles.icon}
+            />
           </TouchableOpacity>
         ))}
       </View>
@@ -70,34 +84,34 @@ const createStyles = (
       marginBottom: wp(8),
     },
     orView: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
       columnGap: wp(3),
     },
     line: {
       flex: 1,
       height: wp(0.3),
-      marginTop:wp(1),
+      marginTop: wp(1),
       backgroundColor: colors.grey,
       opacity: 0.5,
     },
     or: {
       fontSize: responsiveFontSize(2.5),
       fontFamily: FontFamily.appMedium,
-      color: colors.grey2,
+      color: colors.inputFieldPlaceholder,
       marginVertical: wp(5),
     },
     continue: {
-      textAlign: 'center',
+      textAlign: "center",
       fontSize: responsiveFontSize(2),
       fontFamily: FontFamily.appLight,
       color: colors.grey2,
       marginBottom: wp(8),
     },
     socialLoginView: {
-      flexDirection: 'row',
-      justifyContent: 'center',
+      flexDirection: "row",
+      justifyContent: "center",
       columnGap: wp(5),
     },
     iconView: {
@@ -113,18 +127,17 @@ const createStyles = (
       height: wp(8),
     },
     container: {
-      alignItems: 'center',
+      alignItems: "center",
     },
     text: {
       fontSize: responsiveFontSize(2),
       fontFamily: FontFamily.appRegular,
-      color: colors.grey2 
+      color: colors.grey2,
     },
     link: {
       fontFamily: FontFamily.appSemiBold,
-      color: colors.primaryThemeColor 
+      color: colors.primaryThemeColor,
     },
   });
 
 export default memo(OrContinueWith);
-

@@ -25,40 +25,41 @@ interface ThemeColors {
 const mockBankData: BankCardItem[] = [
   {
     image: appImages.bank,
-    title: "Central Bank",
+    title: "Orange bank",
     distance: "5 km away",
     status: "Open Now",
     isFavorite: true,
   },
   {
-    image: appImages.bank,
-    title: "Community Credit",
+    image: appImages.hospital,
+    title: "Hospital",
     distance: "8 km away",
-    status: "Closed",
+    status: "Queue : 3 Ahead ",
     isFavorite: false,
   },
   {
-    image: appImages.bank,
-    title: "First National",
-    distance: "12 km away",
-    status: "Open Now",
+    image: appImages.hospital,
+    title: "City Hospital",
+    distance: "10 km away",
+    status: "Queue : 3 Ahead ",
     isFavorite: true,
   },
   {
     image: appImages.bank,
-    title: "Global Finance",
-    distance: "15 km away",
+    title: "National Bank",
+    distance: "10 km away",
     status: "Open Now",
     isFavorite: true,
   },
   {
-    image: appImages.bank,
-    title: "Secure Trust Bank",
-    distance: "20 km away",
-    status: "Closing Soon",
-    isFavorite: true,
+    image: appImages.telecom,
+    title: "Telecom Office",
+    distance: "10 km away",
+    status: "Queue : 3 Ahead ",
+    isFavorite: false,
   },
 ];
+
 const Search = () => {
   const dispatch = useDispatch();
   const userInfo = useSelector((state: any) => state.userData);
@@ -67,6 +68,7 @@ const Search = () => {
 
   const [favoritesData, setFavoritesData] =
     useState<BankCardItem[]>(mockBankData);
+  const [searchText, setSearchText] = useState("");
 
   const styles = createStyles(
     colors,
@@ -76,6 +78,7 @@ const Search = () => {
     wp,
     hp
   );
+
   const handleFavoriteToggle = (toggledIndex: number) => {
     setFavoritesData((prevData) =>
       prevData.map((item, index) =>
@@ -85,6 +88,12 @@ const Search = () => {
       )
     );
   };
+
+  // 🔍 filter data by title
+  const filteredData = favoritesData.filter((item) =>
+    item.title.toLowerCase().includes(searchText.toLowerCase())
+  );
+
   return (
     <ParentWrapper colors={colors}>
       <Header
@@ -112,10 +121,12 @@ const Search = () => {
           colors={colors}
           placeholder="Search"
           leftIcon={appImages.magnify}
+          value={searchText}
+          onChangeText={setSearchText}
         />
         <Spacer height={2} />
         <FlatList
-          data={favoritesData}
+          data={filteredData}
           renderItem={({ item, index }) => (
             <BankCard
               onPress={() => {
@@ -163,7 +174,7 @@ const createStyles = (
       marginBottom: wp(3),
       justifyContent: "space-between",
       alignItems: "center",
-      paddingHorizontal: wp(4),
+
       paddingVertical: wp(4),
       flexDirection: "row",
       borderRadius: wp(2),
@@ -171,5 +182,8 @@ const createStyles = (
     filterIcon: {
       width: wp(6),
       height: wp(6),
+    },
+    listContainer: {
+      paddingBottom: wp(4),
     },
   });

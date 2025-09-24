@@ -138,9 +138,10 @@ const createStyles = (colors: ThemeColors, wp: (val: number) => number) =>
       backgroundColor: colors.cardBackground, // Using theme color
       borderRadius: wp(3),
       padding: wp(3),
+      paddingHorizontal: wp(4),
       alignItems: "center",
       marginBottom: wp(3),
-      // box-shadow: 0px 0px 2px 0px #00000066;
+
       elevation: 1, // for Android
       shadowColor: "#000000",
       shadowOffset: { width: 0, height: 0 },

@@ -3,7 +3,7 @@ import CText from "@/components/CText";
 import Spacer from "@/components/spacer";
 import {
   appImages,
-  handleEmailCheck,
+  handlePhoneCheck,
   useOrientation,
   useTheme,
 } from "@/services";
@@ -32,15 +32,15 @@ const CreatePassword = () => {
   const dispatch = useDispatch();
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const { colors } = useTheme();
-  const [email, setEmail] = useState<string>("");
+  const [phone, setPhone] = useState<string>("");
   const [errors, setErrors] = useState<Errors>({});
 
   const handleForgotPassword = useCallback(() => {
     Keyboard.dismiss();
-    if (!handleEmailCheck(email, errors, setErrors, true)) return;
+    if (!handlePhoneCheck(phone, errors, setErrors, true)) return;
     dispatch(whereToNavigateFromOTP("forgotPassword"));
     router.navigate("/authFlow/otp");
-  }, [email, errors, setErrors, router]);
+  }, [phone, errors, setErrors, router]);
 
   const styles = createStyles(
     colors,
@@ -87,14 +87,14 @@ const CreatePassword = () => {
         <View style={styles.spaceBeweenInputs}>
           <InputField
             colors={colors}
-            title={"Email"}
-            value={email}
-            leftIcon={appImages?.emailIcon}
-            placeholder="Enter email"
+            title={"Phone Number"}
+            value={phone}
+            leftIcon={appImages?.phone}
+            placeholder="Enter your phone number"
             keyboardType="default"
             onChangeText={(text) => {
-              setEmail(text);
-              handleEmailCheck(text, errors, setErrors);
+              setPhone(text);
+              handlePhoneCheck(text, errors, setErrors);
             }}
             errorText={errors?.email}
           />

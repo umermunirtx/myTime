@@ -12,39 +12,42 @@ import { useDispatch } from "react-redux";
 
 interface ThemeColors {
   primaryThemeColor: string;
+  white?: string;
+  transparent?: string;
 }
+
 const mockBankData: BankCardItem[] = [
   {
     image: appImages.bank,
-    title: "Central Bank",
+    title: "Orange Bank",
     distance: "5 km away",
     status: "Open Now",
     isFavorite: true,
   },
   {
     image: appImages.bank,
-    title: "Community Credit",
+    title: "Orange Bank Men",
     distance: "8 km away",
     status: "Closed",
     isFavorite: true,
   },
   {
     image: appImages.bank,
-    title: "First National",
+    title: "Orange Bank",
     distance: "12 km away",
     status: "Open Now",
     isFavorite: true,
   },
   {
     image: appImages.bank,
-    title: "Global Finance",
+    title: "Ornage Bank Men",
     distance: "15 km away",
     status: "Open Now",
     isFavorite: true,
   },
   {
     image: appImages.bank,
-    title: "Secure Trust Bank",
+    title: "Ornage Bank",
     distance: "20 km away",
     status: "Closing Soon",
     isFavorite: true,
@@ -65,30 +68,31 @@ const mockData = [
     image: appImages.telecom,
     title: "Telecom",
     onPress: () => {
-      router.navigate(
-        "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/Banks"
-      );
+      // router.navigate(
+      //   "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/Banks"
+      // );
     },
   },
   {
     image: appImages.govt,
     title: "Govt",
     onPress: () => {
-      router.navigate(
-        "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/Banks"
-      );
+      // router.navigate(
+      //   "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/Banks"
+      // );
     },
   },
   {
     image: appImages.hospital,
     title: "Hospital",
     onPress: () => {
-      router.navigate(
-        "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/Banks"
-      );
+      // router.navigate(
+      //   "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/Banks"
+      // );
     },
   },
 ];
+
 const Home = () => {
   const dispatch = useDispatch();
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
@@ -148,19 +152,12 @@ const Home = () => {
           horizontal
           showsHorizontalScrollIndicator={false}
           data={mockData}
-          renderItem={({ item, index }) => (
-            <Pressable onPress={item.onPress} style={{ alignItems: "center" }}>
-              <Image
-                source={item.image}
-                style={{
-                  marginRight: wp(3),
-                  height: responsiveHeight(10),
-                  width: responsiveHeight(10),
-                }}
-              />
+          renderItem={({ item }) => (
+            <Pressable onPress={item.onPress} style={styles.servicePressable}>
+              <Image source={item.image} style={styles.serviceImage} />
               <Spacer height={1} />
               <CText
-                style={{ marginRight: wp(3) }}
+                style={styles.serviceText}
                 font="medium"
                 lineHeight={27}
                 size={2.2}
@@ -175,135 +172,48 @@ const Home = () => {
           {"Upcoming Ticket"}
         </CText>
         <Spacer height={2} />
-        <Pressable
-          style={[
-            {
-              backgroundColor: "#CBAF7E4D",
-              borderRadius: wp(3),
-              marginBottom: wp(3),
-              padding: wp(4),
-              shadowColor: "#CBAF7E4D",
-              shadowOffset: {
-                width: 0,
-                height: 2,
-              },
-              shadowOpacity: 0.25,
-              shadowRadius: 3.84,
-              elevation: 1,
-            },
-          ]}
-        >
+        <Pressable style={styles.ticketContainer}>
           <View
-            style={[
-              globalStyles.justifyContentSpaceBetween,
-              {
-                gap: wp(3),
-                alignItems: "center",
-              },
-            ]}
+            style={[globalStyles.justifyContentSpaceBetween, styles.ticketRow]}
           >
             <View
               style={[
                 globalStyles.justifyContentSpaceBetween,
-                {
-                  gap: wp(3),
-                  alignItems: "center",
-                },
+                styles.ticketRow,
               ]}
             >
-              <View
-                style={{
-                  backgroundColor: "#77624C4D",
-                  padding: wp(2),
-                  borderRadius: wp(3),
-                }}
-              >
-                <Image
-                  source={appImages.myTickets}
-                  style={{
-                    height: responsiveHeight(2.5),
-                    width: responsiveHeight(2.5),
-                  }}
-                />
+              <View style={styles.ticketIconWrapper}>
+                <Image source={appImages.myTickets} style={styles.smallIcon} />
               </View>
-
               <CText font="semiBold" lineHeight={24} size={2.2}>
                 {"A032"}
               </CText>
             </View>
           </View>
           <Spacer height={2} />
-          <View
-            style={{
-              flexDirection: "row",
-              gap: wp(3),
-              alignItems: "center",
-            }}
-          >
-            <Image
-              source={appImages.bankIcon}
-              style={{
-                height: responsiveHeight(2.5),
-                width: responsiveHeight(2.5),
-              }}
-            />
+          <View style={styles.infoRow}>
+            <Image source={appImages.bankIcon} style={styles.smallIcon} />
             <CText font="semiBold" lineHeight={24} size={2.2}>
               {"Orange Bank – Downtown"}
             </CText>
           </View>
           <Spacer height={2} />
-          <View
-            style={{
-              flexDirection: "row",
-              gap: wp(3),
-              alignItems: "center",
-            }}
-          >
-            <Image
-              source={appImages.location}
-              style={{
-                height: responsiveHeight(2.5),
-                width: responsiveHeight(2.5),
-              }}
-            />
+          <View style={styles.infoRow}>
+            <Image source={appImages.location} style={styles.smallIcon} />
             <CText font="semiBold" lineHeight={24} size={2}>
               {"123 Main Street, Downtown • 2.5 km\naway"}
             </CText>
           </View>
           <Spacer height={2} />
-          <View
-            style={{
-              flexDirection: "row",
-              gap: wp(3),
-              alignItems: "center",
-            }}
-          >
-            <Image
-              source={appImages.clock}
-              style={{
-                height: responsiveHeight(2.5),
-                width: responsiveHeight(2.5),
-              }}
-            />
+          <View style={styles.infoRow}>
+            <Image source={appImages.clock} style={styles.smallIcon} />
             <CText font="medium" lineHeight={24} size={2}>
               {"Today , 2: 40 PM"}
             </CText>
           </View>
           <Spacer height={2} />
-          <View
-            style={{
-              flexDirection: "row",
-              gap: wp(3),
-              alignItems: "center",
-            }}
-          >
-            <Image
-              source={appImages.people}
-              style={{
-                height: responsiveHeight(2.5),
-                width: responsiveHeight(2.5),
-              }}
-            />
+          <View style={styles.infoRow}>
+            <Image source={appImages.people} style={styles.smallIcon} />
             <CText font="semiBold" lineHeight={24} size={2}>
               {"4 People Ahead"}
             </CText>
@@ -317,9 +227,15 @@ const Home = () => {
           data={mockBankData}
           renderItem={({ item, index }) => (
             <BankCard
+              onPress={() => {
+                router.navigate({
+                  pathname:
+                    "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/branchDetails",
+                });
+              }}
               item={item}
               onFavoritePress={() => {
-                // handleFavoriteToggle(index);
+                // handleFavoriteToggle(index)
               }}
             />
           )}
@@ -347,5 +263,49 @@ const createStyles = (
       width: wp(6),
       height: wp(6),
       tintColor: colors.white,
+    },
+    servicePressable: {
+      alignItems: "center",
+    },
+    serviceImage: {
+      marginRight: wp(3),
+      height: responsiveHeight(10),
+      width: responsiveHeight(10),
+    },
+    serviceText: {
+      marginRight: wp(3),
+    },
+    ticketContainer: {
+      backgroundColor: "#CBAF7E4D",
+      borderRadius: wp(3),
+      overflow: "hidden",
+      marginBottom: wp(3),
+      padding: wp(4),
+      // shadowColor: "#CBAF7E4D",
+      // shadowOffset: { width: 0, height: 2 },
+      // shadowOpacity: 0.25,
+      // shadowRadius: 3.84,
+      // elevation: 1,
+    },
+    ticketRow: {
+      gap: wp(3),
+      alignItems: "center",
+    },
+    ticketIconWrapper: {
+      backgroundColor: "#77624C4D",
+      padding: wp(2),
+      borderRadius: wp(3),
+    },
+    smallIcon: {
+      height: responsiveHeight(2.5),
+      width: responsiveHeight(2.5),
+    },
+    infoRow: {
+      flexDirection: "row",
+      gap: wp(3),
+      alignItems: "center",
+    },
+    listContainer: {
+      paddingBottom: wp(2),
     },
   });

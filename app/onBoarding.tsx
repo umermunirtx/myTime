@@ -166,6 +166,7 @@ const OnBoarding = () => {
       />
 
       <Button
+        changeMainContainerStyle={{ marginHorizontal: wp(4) }}
         colors={colors}
         absolutePosition={true}
         // showBorder={true}
@@ -210,6 +211,7 @@ const createStyles = (
       height: "100%",
       justifyContent: "flex-end",
       paddingBottom: wp(45),
+
       // alignSelf: "center",
     },
     overlayContent: {
@@ -220,7 +222,7 @@ const createStyles = (
       fontSize: responsiveFontSize(3.3),
       fontFamily: FontFamily.appBold,
       color: colors.white,
-      paddingHorizontal: wp(8),
+      paddingHorizontal: wp(4),
     },
     subheading: {
       textAlign: "center",

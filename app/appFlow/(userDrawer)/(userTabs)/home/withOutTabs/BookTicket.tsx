@@ -139,7 +139,7 @@ const BookTicket = () => {
             }}
           />
           <CText color={colors.grey} font="semiBold" lineHeight={24} size={2.2}>
-            {"123 Main Street, Downtown • 2.5 km\naway"}
+            {"123 Main Street, Downtown • \n2.5 km away"}
           </CText>
         </View>
 
@@ -269,7 +269,8 @@ const BookTicket = () => {
                         ? colors.primaryThemeColor
                         : colors.inputFieldBackground,
                       width: wp(18),
-                      padding: wp(3),
+                      padding: wp(2.5),
+                      paddingVertical: wp(3),
                       borderRadius: wp(2),
                       marginRight: wp(4),
                       alignItems: "center",
@@ -434,7 +435,7 @@ const BookTicket = () => {
         colors={colors}
         title="Ticket Reserved Successfully"
         message={
-          "Your ticket A032 has been booked for\nOrange Bank – Downtown. You are\ncurrently 3rd in line. We’ll notify you when\nit’s almost your turn."
+          "Your ticket A032 has been booked for\nOrange Bank – Downtown. You are\ncurrently 3rd in line. We’ll notify you\nwhen it’s almost your turn."
         }
       />
     </ParentWrapper>

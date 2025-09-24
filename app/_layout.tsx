@@ -14,27 +14,27 @@ export default function RootLayout() {
         <ThemeProvider>
           <FontProvider>
             {/* <KeyboardProvider> */}
-              <Stack
-                initialRouteName="splash"
-                screenOptions={{ headerShown: false }}
-              >
-                <Stack.Screen
-                  name="splash"
-                  options={{ gestureEnabled: router.canGoBack() }}
-                />
-                <Stack.Screen
-                  name="onBoarding"
-                  options={{ gestureEnabled: router.canGoBack() }}
-                />
-               <Stack.Screen
-                  name="authFlow"
-                  options={{ gestureEnabled: router.canGoBack() }}
-                />
-                <Stack.Screen
-                  name="appFlow"
-                  options={{ gestureEnabled: router.canGoBack() }}
-                /> 
-              </Stack>
+            <Stack
+              initialRouteName="index"
+              screenOptions={{ headerShown: false }}
+            >
+              <Stack.Screen
+                name="index"
+                options={{ gestureEnabled: router.canGoBack() }}
+              />
+              <Stack.Screen
+                name="onBoarding"
+                options={{ gestureEnabled: router.canGoBack() }}
+              />
+              <Stack.Screen
+                name="authFlow"
+                options={{ gestureEnabled: router.canGoBack() }}
+              />
+              <Stack.Screen
+                name="appFlow"
+                options={{ gestureEnabled: router.canGoBack() }}
+              />
+            </Stack>
             {/* </KeyboardProvider> */}
           </FontProvider>
         </ThemeProvider>

@@ -11,7 +11,7 @@ import Spacer from "@/components/spacer";
 import { FontFamily } from "@/constants/Fonts";
 import {
   appImages,
-  handleEmailCheck,
+  handlePhoneCheck,
   useOrientation,
   useTheme,
 } from "@/services";
@@ -54,24 +54,25 @@ const Signup = () => {
   const userInfo = useSelector((state: any) => state.userData);
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const { colors } = useTheme();
-  const [email, setEmail] = useState<string>("");
+  const [phone, setPhone] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [errors, setErrors] = useState<Errors>({});
 
   const handleSignIN = useCallback(() => {
     Keyboard.dismiss();
-    if (!handleEmailCheck(email, errors, setErrors, true)) return;
+    if (!handlePhoneCheck(phone, errors, setErrors, true)) return;
     // if (!handlePasswordCheck(password, errors, setErrors, true)) return;
-    dispatch(updateUser({ email, password }));
+
+    dispatch(updateUser({ phone, password }));
     dispatch(whereToNavigateFromOTP("signup"));
     router.navigate("/authFlow/otp");
-  }, [email, password, errors, setErrors, dispatch]);
+  }, [phone, password, errors, setErrors, dispatch]);
 
   useFocusEffect(
     useCallback(() => {
       if (__DEV__) {
-        setEmail("user@yopmail.com"), setPassword("User@123");
+        setPhone("03030038383"), setPassword("User@123");
       }
     }, [])
   );
@@ -130,14 +131,14 @@ const Signup = () => {
         <View style={styles.spaceBeweenInputs}>
           <InputField
             colors={colors}
-            title={"Email"}
-            value={email}
-            leftIcon={appImages?.emailIcon}
-            placeholder="Enter your email"
+            title={"Phone Number"}
+            value={phone}
+            leftIcon={appImages?.phone}
+            placeholder="Enter your phone number"
             keyboardType="default"
             onChangeText={(text) => {
-              setEmail(text);
-              handleEmailCheck(text, errors, setErrors);
+              setPhone(text);
+              handlePhoneCheck(text, errors, setErrors);
             }}
             errorText={errors?.email}
           />
@@ -171,7 +172,7 @@ const Signup = () => {
           }}
           colors={colors}
           socialLoginArray={socialLogin}
-          sideTest={"Login"}
+          sideTest={"Log In"}
         />
       </MainWrapper>
     </ParentWrapper>

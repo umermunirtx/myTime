@@ -6,7 +6,14 @@ import { FontFamily } from "@/constants/Fonts";
 import { globalStyles } from "@/constants/globalStyles";
 import { appImages, useOrientation, useTheme } from "@/services";
 import { router } from "expo-router";
-import { FlatList, Image, StyleSheet, View } from "react-native";
+import {
+  FlatList,
+  Image,
+  Linking,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native";
 import {
   responsiveFontSize,
   responsiveHeight,
@@ -124,21 +131,30 @@ const BranchDetails = () => {
               alignSelf: "flex-start",
             }}
           />
+
           <CText color={colors.grey} font="semiBold" lineHeight={24} size={2.2}>
-            {"123 Main Street, Downtown • 2.5 km\naway"}
+            {"123 Main Street, Downtown • \n2.5 kmaway"}
           </CText>
         </View>
         <Spacer height={2} />
-        <Image
-          source={appImages.map}
-          resizeMode="stretch"
-          style={{
-            height: responsiveHeight(14),
-            width: wp(92),
-            overflow: "hidden",
-            borderRadius: wp(3),
+        <Pressable
+          onPress={() => {
+            Linking.openURL(
+              "https://www.google.com/maps/dir/?api=1&destination=123+Main+Street,+Downtown"
+            );
           }}
-        />
+        >
+          <Image
+            source={appImages.map}
+            resizeMode="stretch"
+            style={{
+              height: responsiveHeight(14),
+              width: wp(92),
+              overflow: "hidden",
+              borderRadius: wp(3),
+            }}
+          />
+        </Pressable>
         <Spacer height={2} />
         <CText font="semiBold" lineHeight={27} size={2.2}>
           {"Services"}
