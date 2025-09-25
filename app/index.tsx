@@ -38,9 +38,9 @@ const Splash: React.FC = () => {
       //     router.replace("/authFlow/accountType");
       //   }
       // } else {
-      router.replace("/onBoarding");
+      router.replace({ pathname: "/onBoarding" });
       // }
-    }, 3000);
+    }, 2000);
 
     return () => clearTimeout(timeout);
   }, [isSurvey, user, router]);

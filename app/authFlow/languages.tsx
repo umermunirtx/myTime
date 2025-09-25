@@ -90,13 +90,15 @@ const languages = () => {
           <FlatList
             data={settingArray}
             renderItem={({ item }) => (
-              <TouchableOpacity onPress={() => setSelectedLanguage(item.id)}>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                onPress={() => setSelectedLanguage(item.id)}
+              >
                 <View
                   style={[
                     styles.itemContainer,
                     {
-                      backgroundColor:
-                        selectedLanguage === item.id ? "#DDD1C6" : "#DDD1C699",
+                      backgroundColor: "#DDD1C699",
                     },
                   ]}
                 >

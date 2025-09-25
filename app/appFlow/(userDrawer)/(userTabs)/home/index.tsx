@@ -219,7 +219,7 @@ const Home = () => {
             </CText>
           </View>
         </Pressable>
-        <CText font="semiBold" lineHeight={30} size={2}>
+        <CText font="semiBold" lineHeight={30} size={2.5}>
           {"Nearby Branches"}
         </CText>
         <Spacer height={2} />

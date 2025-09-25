@@ -1,6 +1,5 @@
 import { FontFamily } from "@/constants/Fonts";
 import { useFonts } from "expo-font";
-import { router } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, {
   createContext,
@@ -26,7 +25,7 @@ interface FontProviderProps {
 }
 
 const FontProvider: React.FC<FontProviderProps> = ({ children }) => {
-  SplashScreen.preventAutoHideAsync();
+  // SplashScreen.preventAutoHideAsync();
 
   const [status, setStatus] = useState<boolean>(false);
   LogBox.ignoreAllLogs();
@@ -62,8 +61,7 @@ const FontProvider: React.FC<FontProviderProps> = ({ children }) => {
 
   useEffect(() => {
     if (fontsLoaded) {
-      SplashScreen.hideAsync();
-      router.replace("/splash");
+      // SplashScreen.hideAsync();
     }
   }, [fontsLoaded]);
 

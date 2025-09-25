@@ -10,33 +10,26 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.txdynamics.myTime",
+      "bundleIdentifier": "com.txdynamics.myTimeApp",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#ffffff",
         "foregroundImage": "./assets/images/icon.png",
-        "backgroundImage": "./assets/images/icon.png",
-        "monochromeImage": "./assets/images/icon.png"
+        "backgroundColor": "#FFFFFF"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.txdynamics.myTime"
+      "package": "com.txdynamics.myTimeApp"
     },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      [
-        "expo-router",
-        {
-          "root": "./app"
-        }
-      ],
+      "expo-router",
       "expo-splash-screen"
     ],
     "experiments": {
@@ -46,7 +39,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "78d19ac7-4f27-40c8-9599-3764ac2ea4b0"
+        "projectId": "f91e1969-22e5-45c3-a671-5e1aecd5965f"
       }
     }
   }
