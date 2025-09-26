@@ -36,34 +36,39 @@ export const handlePasswordCheck = (
   apiCall = false,
   confirmPassword = ""
 ) => {
+  const passwordRegex = /^[^\s]{6,}$/; // at least 6 characters, no spaces
+
   const passwordLengthError =
-    text == ""
-      ? "Password Field is Required"
-      : !passwordFormat.test(text)
-      ? "Password must contain at least one lowercase letter, one uppercase letter, one digit, one special character, and be between 8 to 10 characters long"
+    text === ""
+      ? "Password field is required"
+      : /\s/.test(text)
+      ? "Password cannot contain spaces"
+      : !passwordRegex.test(text)
+      ? "Password must be at least 6 characters (letters, numbers, or symbols allowed)"
       : null;
 
   const confirmPasswordError =
     confirmPassword !== text
-      ? confirmPassword == ""
+      ? confirmPassword === ""
         ? null
         : "Passwords do not match with confirm password"
       : null;
 
-  console.log("confirmPasswordError", confirmPasswordError);
   const passwordValue = passwordLengthError || confirmPasswordError;
-  // const passwordValue = passwordLengthError;
+
   setErrors({ ...errors, fieldName: "Password", password: passwordValue });
+
   if (apiCall && passwordValue != null) {
-    // FlashAlert("E", "Password", passwordValue);
     FlashAlert({
       type: "E",
       title: "Password",
       description: passwordValue,
     });
   }
+
   return passwordValue === null;
 };
+
 
 export const handleNewPasswordCheck = (
   text,

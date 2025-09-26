@@ -83,7 +83,7 @@ const OTP = () => {
       <View style={{ marginHorizontal: wp(4) }}>
         <Spacer height={2} />
         <CText size={3} font="extraBold" lineHeight={36} color={colors.white}>
-          {"Verify Your Email"}
+          {"Verify Your Phone Number"}
         </CText>
         <Spacer height={1} />
         <CText size={2} font="bold" lineHeight={24} color={colors.white}>

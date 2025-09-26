@@ -83,7 +83,9 @@ const index = () => {
   const [activeTab, setActiveTab] = useState<string>("1");
   // Use useMemo to prevent re-creating styles on every render
   const styles = useMemo(
-    () => createStyles(colors, windowWidth, windowHeight, isPortrait, wp, hp),
+    () => createStyles(
+      //@ts-ignore
+     colors, windowWidth, windowHeight, isPortrait, wp, hp),
     [colors, windowWidth, windowHeight, isPortrait, wp, hp]
   );
 
@@ -172,14 +174,8 @@ const index = () => {
                   borderRadius: wp(3),
                   marginBottom: wp(3),
                   padding: wp(4),
-                  shadowColor: "#00000066",
-                  shadowOffset: {
-                    width: 0,
-                    height: 2,
-                  },
-                  shadowOpacity: 0.25,
-                  shadowRadius: 3.84,
-                  elevation: 2,
+                  borderWidth:0.5,
+                 borderColor:`${colors.grey2}90`,
                 },
               ]}
             >

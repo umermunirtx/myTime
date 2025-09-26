@@ -100,7 +100,7 @@ const TicketDetails = () => {
         </CText>
         <Spacer height={2} />
         <CText font="semiBold" lineHeight={27} size={2.2}>
-          {"Queue Status"}
+          {isCompleted ? "Your Service is Complete" : "Queue Status"}
         </CText>
         <Spacer height={2} />
         <Pressable
@@ -109,14 +109,8 @@ const TicketDetails = () => {
               borderRadius: wp(3),
               marginBottom: wp(3),
               padding: wp(4),
-              shadowColor: "#00000066",
-              shadowOffset: {
-                width: 0,
-                height: 2,
-              },
-              shadowOpacity: 0.25,
-              shadowRadius: 3.84,
-              elevation: 2,
+              borderWidth:0.5,
+              borderColor:`${colors.grey2}90`,
             },
           ]}
         >
@@ -284,7 +278,7 @@ const TicketDetails = () => {
               style={{ textAlign: "center" }}
               color={colors.primaryThemeColor}
               font="semiBold"
-              lineHeight={20}
+              lineHeight={28}
               size={2.5}
             >
               {"Cancel Ticket"}

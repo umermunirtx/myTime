@@ -46,6 +46,7 @@ type InputFieldProps = {
   changeMainContainer?: object;
   maxLength?: number;
   rightIcon?: any;
+  onPressHitSlope?:number|object
 };
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -73,6 +74,7 @@ const InputField: React.FC<InputFieldProps> = ({
   changeMainContainer,
   maxLength,
   rightIcon,
+  onPressHitSlope=100
 }) => {
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const styles = createStyles(windowWidth, windowHeight, isPortrait, wp, hp);
@@ -84,6 +86,8 @@ const InputField: React.FC<InputFieldProps> = ({
       )}
 
       <TouchableOpacity
+      // hitSlop={onPressHitSlope}
+    
         activeOpacity={onPressInputField ? 0.7 : 1}
         onPress={onPressInputField}
         // style={[styles.mainContainer, changeMainContainer]}

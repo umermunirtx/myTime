@@ -1,13 +1,13 @@
 import CText from "@/components/CText";
 import { appImages, useOrientation, useTheme } from "@/services";
-import React, { memo } from "react";
+import React, { memo, useState } from "react";
 import {
   Image,
   ImageSourcePropType,
   Pressable,
   StyleSheet,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
 
 interface ThemeColors {
@@ -51,12 +51,13 @@ const BankCard: React.FC<BankCardProps> = memo(
     },
     varient = "primary",
     onFavoritePress,
+    
     onPress,
   }) => {
     const { colors } = useTheme();
     const { wp } = useOrientation();
     const styles = createStyles(colors as ThemeColors, wp);
-
+    const [favoriteIcon, setFavoriteIcon] = useState<boolean>(isFavorite);
     return (
       <Pressable onPress={onPress} style={styles.card}>
         <Image source={image} style={styles.image} />
@@ -119,11 +120,11 @@ const BankCard: React.FC<BankCardProps> = memo(
           )}
         </View>
 
-        {isFavorite && (
-          <TouchableOpacity onPress={onFavoritePress}>
-            <Image source={appImages.heart} style={styles.favoriteIcon} />
-          </TouchableOpacity>
-        )}
+       
+          {isFavorite && <TouchableOpacity onPress={() => setFavoriteIcon(!favoriteIcon)}>
+            <Image source={favoriteIcon ? appImages.heartFill : appImages.heart} style={styles.favoriteIcon} />
+          </TouchableOpacity>}
+       
       </Pressable>
     );
   }
@@ -135,18 +136,21 @@ const createStyles = (colors: ThemeColors, wp: (val: number) => number) =>
   StyleSheet.create({
     card: {
       flexDirection: "row",
-      backgroundColor: colors.cardBackground, // Using theme color
+      backgroundColor: colors.cardBackground,
       borderRadius: wp(3),
       padding: wp(3),
       paddingHorizontal: wp(4),
       alignItems: "center",
       marginBottom: wp(3),
+      borderWidth:0.5,
+      borderColor:`${colors.grey2}90`,
+      elevation: 3, // for Android
+      // shadowColor: "#000000",
+      // shadowOffset: { width: 0, height: 2 },
+      // shadowOpacity: 0.4,
+      // shadowRadius: 2,
 
-      elevation: 1, // for Android
-      shadowColor: "#000000",
-      shadowOffset: { width: 0, height: 0 },
-      shadowOpacity: 0.4,
-      shadowRadius: 1,
+    
     },
     image: {
       height: wp(20),

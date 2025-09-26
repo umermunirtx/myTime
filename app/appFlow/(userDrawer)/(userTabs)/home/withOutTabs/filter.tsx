@@ -6,12 +6,18 @@ import { appImages, useOrientation, useTheme } from "@/services";
 import MultiSlider from "@ptomasroos/react-native-multi-slider";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Image, StyleSheet, View } from "react-native";
+import {
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import {
   responsiveFontSize,
   responsiveScreenWidth,
 } from "react-native-responsive-dimensions";
 import { useDispatch, useSelector } from "react-redux";
+
 interface ThemeColors {
   primaryThemeColor: string;
   redColor: string;
@@ -30,6 +36,11 @@ const Filter = () => {
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const { colors } = useTheme();
   const [sliderValues, setSliderValues] = useState([0, 100]);
+
+  // ✅ States for selections
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [selectedQueues, setSelectedQueues] = useState<number[]>([]);
+
   const styles = createStyles(
     colors,
     windowWidth,
@@ -45,6 +56,22 @@ const Filter = () => {
     { id: 2, label: "Medium wait (4–7 in queue)" },
     { id: 3, label: "Busy (8+)" },
   ];
+
+  // ✅ Toggle handlers
+  const toggleService = (service: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(service)
+        ? prev.filter((s) => s !== service) // remove
+        : [...prev, service] // add
+    );
+  };
+
+  const toggleQueue = (id: number) => {
+    setSelectedQueues((prev) =>
+      prev.includes(id) ? prev.filter((q) => q !== id) : [...prev, id]
+    );
+  };
+
   const Marker = ({ currentValue }) => {
     return (
       <View style={{ alignItems: "center", justifyContent: "center" }}>
@@ -85,6 +112,7 @@ const Filter = () => {
       </View>
     );
   };
+
   return (
     <ParentWrapper colors={colors}>
       <Header
@@ -102,6 +130,8 @@ const Filter = () => {
         rightIcons
         onPressRightText={() => {
           setSliderValues([0, 0]);
+          setSelectedServices([]);
+          setSelectedQueues([]);
         }}
       />
       <MainWrapper
@@ -119,31 +149,43 @@ const Filter = () => {
           {"Services"}
         </CText>
         <Spacer height={2} />
-        <View
-          style={[
-            {
-              gap: wp(3),
-              flexDirection: "row",
-              alignItems: "center",
-            },
-          ]}
+
+        {/* ✅ Example service (Banks) */}
+        <TouchableOpacity
+        activeOpacity={0.8}
+          onPress={() => toggleService("Banks")}
+          style={{
+            gap: wp(3),
+            flexDirection: "row",
+            alignItems: "center",
+          }}
         >
           <View
             style={{
               borderWidth: wp(0.5),
               borderColor: colors.grey2,
               borderRadius: wp(1),
+              backgroundColor: 
+               
+                 "transparent",
+              alignItems: "center",
+              justifyContent: "center",
+              width: wp(5.5),
+              height: wp(5.5),
             }}
           >
-            <Image
-              source={appImages.tick}
-              style={{ width: wp(4), height: wp(4), tintColor: colors.grey2 }}
-            />
+            {selectedServices.includes("Banks") && (
+              <Image
+                source={appImages.tick}
+                style={{ width: wp(5), height: wp(5), tintColor: colors.grey2, }}
+              />
+            )}
           </View>
           <CText font="medium" size={2} lineHeight={24}>
             {"Banks"}
           </CText>
-        </View>
+        </TouchableOpacity>
+
         <Spacer height={2} />
 
         <CText font="semiBold" size={2} lineHeight={24}>
@@ -153,8 +195,9 @@ const Filter = () => {
 
         {/* ✅ Map through the 3 objects */}
         {queueOptions.map((item) => (
-          <View
+          <TouchableOpacity
             key={item.id}
+            onPress={() => toggleQueue(item.id)}
             style={{
               gap: wp(3),
               flexDirection: "row",
@@ -167,21 +210,29 @@ const Filter = () => {
                 borderWidth: wp(0.5),
                 borderColor: colors.grey2,
                 borderRadius: wp(1),
+                backgroundColor:
+                 "transparent",
+                alignItems: "center",
+                justifyContent: "center",
+                width: wp(5.5),
+                height: wp(5.5),
               }}
             >
-              <Image
-                source={appImages.tick}
-                style={{
-                  width: wp(4),
-                  height: wp(4),
-                  tintColor: colors.grey2,
-                }}
-              />
+              {selectedQueues.includes(item.id) && (
+                <Image
+                  source={appImages.tick}
+                  style={{
+                    width: wp(5),
+                    height: wp(5),
+                    tintColor: colors.grey2,
+                  }}
+                />
+              )}
             </View>
             <CText font="medium" size={2} lineHeight={24}>
               {item.label}
             </CText>
-          </View>
+          </TouchableOpacity>
         ))}
 
         <Spacer height={2} />
@@ -261,7 +312,6 @@ const createStyles = (
       marginBottom: wp(7.5),
       marginTop: wp(3),
     },
-
     sliderLabelRow: {
       flexDirection: "row",
       justifyContent: "space-between",
@@ -270,7 +320,6 @@ const createStyles = (
     },
     rangeLabel: {
       fontSize: responsiveFontSize(1.6),
-      // fontFamily: FontFamily.NunitoBold,
       color: "#000",
     },
     filterText: {

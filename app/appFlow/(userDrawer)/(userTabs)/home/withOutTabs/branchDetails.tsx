@@ -5,7 +5,7 @@ import Spacer from "@/components/spacer";
 import { FontFamily } from "@/constants/Fonts";
 import { globalStyles } from "@/constants/globalStyles";
 import { appImages, useOrientation, useTheme } from "@/services";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import {
   FlatList,
   Image,
@@ -85,6 +85,7 @@ const hours: hours[] = [
 ];
 const BranchDetails = () => {
   const dispatch = useDispatch();
+  const { favourite, title } = useLocalSearchParams();
   const userInfo = useSelector((state: any) => state.userData);
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
   const { colors } = useTheme();
@@ -110,11 +111,19 @@ const BranchDetails = () => {
         leftIcons={true}
         centerIcons={true}
         centerTitle={"Branch Detail"}
+        
       />
       <MainWrapper colors={colors}>
+        <View style={globalStyles.justifyContentSpaceBetween}>
         <CText font="bold" lineHeight={27} size={2.2}>
-          {"Orange Bank – Downtown"}
+          {title}
         </CText>
+        {/* {favourite === "true" ? (
+          <Image source={appImages.heartFill} style={styles.heartIcon} />
+        ) : ( */}
+          <Image source={appImages.heart} style={styles.heartIcon} />
+        {/* )} */}
+        </View>
         <Spacer height={1} />
         <View
           style={{
@@ -299,5 +308,10 @@ const createStyles = (
       paddingVertical: wp(4),
       flexDirection: "row",
       borderRadius: wp(2),
+    },
+    heartIcon: {
+      width: wp(5),
+      height: wp(5),
+      resizeMode: "contain",
     },
   });

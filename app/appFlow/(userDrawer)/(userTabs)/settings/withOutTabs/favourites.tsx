@@ -2,6 +2,7 @@ import { Header, MainWrapper, ParentWrapper } from "@/components";
 import BankCard, { BankCardItem } from "@/components/bankCard";
 import { FontFamily } from "@/constants/Fonts";
 import { appImages, useOrientation, useTheme } from "@/services";
+import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { FlatList, StyleSheet } from "react-native";
 import { responsiveFontSize } from "react-native-responsive-dimensions";
@@ -98,6 +99,13 @@ const favourites = () => {
           data={favoritesData}
           renderItem={({ item, index }) => (
             <BankCard
+             onPress={() => {
+                            router.push({
+                              pathname:
+                                "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/branchDetails",
+                                params: { title: item.title, favorite: item.isFavorite?"true":"false" },
+                            });
+                          }}
               item={item}
               onFavoritePress={() => handleFavoriteToggle(index)}
             />

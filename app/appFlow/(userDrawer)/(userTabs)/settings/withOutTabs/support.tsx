@@ -2,7 +2,7 @@ import { Header } from "@/components";
 import CText from "@/components/CText";
 import { FontFamily } from "@/constants/Fonts";
 import { appImages, useOrientation, useTheme } from "@/services";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   FlatList,
   Image,
@@ -27,11 +27,14 @@ interface ThemeColors {
   heading: string;
   grey: string;
   grey2: string;
-  // Added for chat screen
   agentBubble: string;
   userBubble: string;
   chatInputBackground: string;
   textBlackColor: string;
+  background: string;
+  secondaryThemeColor: string;
+  inputFieldBackground: string;
+  otpBackground: string;
 }
 
 interface Message {
@@ -68,7 +71,7 @@ const initialMessages: Message[] = [
   },
 ];
 
-const support = () => {
+const Support = () => {
   const dispatch = useDispatch();
   const userInfo = useSelector((state: any) => state.userData);
   const { windowWidth, windowHeight, isPortrait, wp, hp } = useOrientation();
@@ -76,14 +79,19 @@ const support = () => {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState("");
   const { bottom } = useSafeAreaInsets();
-  const styles = createStyles(
-    colors,
-    windowWidth,
-    windowHeight,
-    isPortrait,
-    wp,
-    hp,
-    bottom
+
+  const styles = useMemo(
+    () =>
+      createStyles(
+        colors,
+        windowWidth,
+        windowHeight,
+        isPortrait,
+        wp,
+        hp,
+        bottom
+      ),
+    [colors, windowWidth, windowHeight, isPortrait, wp, hp, bottom]
   );
 
   const handleSend = () => {
@@ -92,7 +100,7 @@ const support = () => {
     const newMessage = {
       id: Date.now().toString(),
       text: input,
-      time: "11:16", // You can replace this with dynamic time
+      time: "11:16", // TODO: replace with dynamic time
       fromUser: true,
     };
 
@@ -105,34 +113,27 @@ const support = () => {
     return (
       <View
         style={[
-          styles.messageContainer,
-          isUser ? styles.userMessage : styles.agentMessage,
+          styles.messageWrapper,
+          isUser ? styles.userWrapper : styles.agentWrapper,
         ]}
       >
-        {!isUser && (
-          <View style={styles.timeStamp}>
-            <CText size={2} color={colors.grey2} style={styles.timeText}>
-              {item.time}
-            </CText>
-          </View>
-        )}
         <View
           style={[
             styles.bubble,
             isUser ? styles.userBubble : styles.agentBubble,
           ]}
         >
-          <CText size={2} color={isUser ? colors.white : colors.textBlackColor}>
+          <CText size={2} color={colors.textBlackColor} style={styles.messageText}>
             {item.text}
           </CText>
+          <CText
+            size={1.5}
+            color={isUser ? "#464646" : colors.grey2}
+            style={isUser ? styles.timeInsideRight : styles.timeInsideLeft}
+          >
+            {item.time}
+          </CText>
         </View>
-        {isUser && (
-          <View style={styles.timeStamp}>
-            <CText size={1.5} color={colors.grey2} style={styles.timeText}>
-              {item.time}
-            </CText>
-          </View>
-        )}
       </View>
     );
   };
@@ -153,6 +154,7 @@ const support = () => {
         centerTitle="Customer Support"
         centerIcons
       />
+
       <FlatList
         data={messages}
         keyExtractor={(item) => item.id}
@@ -163,10 +165,7 @@ const support = () => {
 
       {/* Input Box */}
       <View style={styles.inputContainer}>
-        <Image
-          source={appImages.cameraIcon1} // replace with your own avatar or placeholder
-          style={styles.avatar}
-        />
+        <Image source={appImages.cameraIcon} style={styles.avatar} />
         <TextInput
           placeholder="Type your message..."
           value={input}
@@ -175,17 +174,14 @@ const support = () => {
           placeholderTextColor={colors.placeholderTextColor}
         />
         <TouchableOpacity onPress={handleSend} style={styles.sendButton}>
-          <Image
-            source={appImages.send} // replace with your send icon
-            style={styles.sendIcon}
-          />
+          <Image source={appImages.send} style={styles.sendIcon} />
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
   );
 };
 
-export default support;
+export default Support;
 
 const createStyles = (
   colors: ThemeColors,
@@ -206,42 +202,51 @@ const createStyles = (
       padding: wp(4),
       paddingBottom: hp(10),
     },
-    messageContainer: {
-      flexDirection: "row",
-      alignItems: "flex-end",
-      marginBottom: wp(3),
+    messageWrapper: {
+      marginBottom: wp(5),
+      maxWidth: "80%",
     },
-    agentMessage: {
-      justifyContent: "flex-start",
+    agentWrapper: {
+      alignSelf: "flex-start",
     },
-    userMessage: {
-      justifyContent: "flex-end",
+    userWrapper: {
+      alignSelf: "flex-end",
     },
     bubble: {
-      maxWidth: "70%",
       padding: wp(3),
       borderRadius: wp(3),
+    
+      alignItems: "center",
+      justifyContent: "space-between",
     },
     agentBubble: {
+        flexDirection: "row",
+      
       backgroundColor: colors.inputFieldBackground,
-      borderTopLeftRadius: 0,
     },
     userBubble: {
+        
+        flexDirection: "row-reverse",
       backgroundColor: colors.secondaryThemeColor,
-      borderTopRightRadius: 0,
     },
-    timeStamp: {
-      justifyContent: "flex-end",
-      marginHorizontal: wp(2),
+    messageText: {
+      flexShrink: 1,
+      marginRight: wp(2),
+      fontFamily: FontFamily.appLight,
     },
-    timeText: {
-      // Styles are now handled by CText props
+    timeInsideLeft: {
+      textAlign: "left",
+      marginLeft: wp(3),
+    },
+    timeInsideRight: {
+      textAlign: "right",
+      marginRight: wp(3),
     },
     inputContainer: {
       flexDirection: "row",
       alignItems: "center",
       padding: wp(3),
-      marginHorizontal: wp(2),
+      marginHorizontal: wp(4),
       borderRadius: wp(2),
       borderColor: colors.grey,
       backgroundColor: colors.otpBackground,
@@ -256,8 +261,8 @@ const createStyles = (
       paddingVertical: wp(1),
     },
     avatar: {
-      width: wp(6),
-      height: wp(6),
+      width: wp(8),
+      height: wp(8),
     },
     sendButton: {
       padding: wp(1),

@@ -135,6 +135,10 @@ const BankDetails = () => {
                 router.navigate({
                   pathname:
                     "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/branchDetails",
+                    params: {
+                      favourite: item.isFavorite ? "true" : "false",
+                      title: item.title,
+                    },
                 });
               }}
               item={item}

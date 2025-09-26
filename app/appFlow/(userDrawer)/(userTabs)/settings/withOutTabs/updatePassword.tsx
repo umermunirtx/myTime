@@ -87,7 +87,7 @@ const UpdatePassword = () => {
         backIcon={true}
         userProfile={false}
         centerIcons={true}
-        centerTitle={"Update Password"}
+        centerTitle={"Change Password"}
         rightIcons={false}
         notificationIcon={false}
         downloadIcon={false}

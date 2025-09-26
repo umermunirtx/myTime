@@ -35,7 +35,7 @@ interface OnboardingItem {
 const onboardingArray: OnboardingItem[] = [
   {
     id: 0,
-    title: "Welcome to The My Time !",
+    title: "Welcome To The My Time !",
     subheading:
       "Book your spot in queues ahead of time for banks, telecom, and more – all from your phone.",
     image: appImages.onboarding1,

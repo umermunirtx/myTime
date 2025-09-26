@@ -63,6 +63,7 @@ const appImages = {
   filter: require("../../assets/images/filter.png"),
   camerIcon1: require("../../assets/images/camerIcon1.png"),
   phone: require("../../assets/images/phone.png"),
+  heartFill: require("../../assets/images/heart_fill.png"),
 };
 
 export { appImages };

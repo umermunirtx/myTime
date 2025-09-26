@@ -184,5 +184,6 @@ const createStyles = (
   StyleSheet.create({
     spaceBeweenInputs: {
       rowGap: wp(4),
+      paddingBottom:wp(70)
     },
   });

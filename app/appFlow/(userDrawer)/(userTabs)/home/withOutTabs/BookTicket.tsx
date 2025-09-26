@@ -5,7 +5,7 @@ import { FontFamily } from "@/constants/Fonts";
 import { globalStyles } from "@/constants/globalStyles";
 import { appImages, useOrientation, useTheme } from "@/services";
 import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
   FlatList,
@@ -90,11 +90,17 @@ const BookTicket = () => {
         backIcon={true}
         leftIcons={true}
         centerIcons={true}
-        centerTitle={"Book ticket"}
+        centerTitle={"Book Ticket"}
       />
       <MainWrapper
         onButtonPress={() => {
           setShowModal(true);
+          setTimeout(() => {
+            setShowModal(false);
+            setTimeout(() => {
+              router.back()
+            }, 200);
+          }, 1000);
         }}
         showButton
         buttonTitle="10 Point To book"
@@ -432,6 +438,7 @@ const BookTicket = () => {
         onClose={() => {
           setShowModal(false);
         }}
+        
         colors={colors}
         title="Ticket Reserved Successfully"
         message={

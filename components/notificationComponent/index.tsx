@@ -67,7 +67,7 @@ const createStyles = (
   StyleSheet.create({
     card: {
       marginBottom: wp(4),
-      marginHorizontal: wp(4),
+   
     },
     row: {
       flexDirection: "row",

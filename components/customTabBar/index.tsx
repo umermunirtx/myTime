@@ -127,6 +127,8 @@ export default function CustomTabBar({ state, descriptors, navigation }: any) {
                   color: isFocused ? colors.primaryThemeColor : colors.grey3,
                   fontFamily: FontFamily.appMedium,
                   fontSize: responsiveFontSize(1.5),
+                  textTransform:"capitalize",
+                  paddingHorizontal:wp(1)
                 }}
               >
                 {formatLabel(label)}
@@ -173,5 +175,6 @@ const createStyles = (
       alignItems: "center",
       flex: 1,
       rowGap: wp(2),
+     
     },
   });

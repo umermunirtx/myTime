@@ -133,10 +133,12 @@ const Home = () => {
       <MainWrapper border={false} colors={colors} showButton={false}>
         <Spacer height={2} />
         <InputField
+    
           isEditable={false}
           colors={colors}
           placeholder="Search"
           leftIcon={appImages.magnify}
+          
           onPressInputField={() => {
             router.navigate(
               "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/search"
@@ -219,6 +221,7 @@ const Home = () => {
             </CText>
           </View>
         </Pressable>
+         <Spacer height={1} />
         <CText font="semiBold" lineHeight={30} size={2.5}>
           {"Nearby Branches"}
         </CText>

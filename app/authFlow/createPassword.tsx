@@ -110,7 +110,7 @@ const CreatePassword = () => {
         onButtonPress={handleNewPassword}
         buttonTitle={
           screenNameToNavigateFromOTP == "signup"
-            ? "New Password"
+            ? "CREATE PASSWORD"
             : "UPDATE PASSWORD"
         }
       >

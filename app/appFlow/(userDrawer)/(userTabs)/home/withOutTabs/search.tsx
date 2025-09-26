@@ -35,7 +35,7 @@ const mockBankData: BankCardItem[] = [
     title: "Hospital",
     distance: "8 km away",
     status: "Queue : 3 Ahead ",
-    isFavorite: false,
+    isFavorite: true,
   },
   {
     image: appImages.hospital,
@@ -56,7 +56,7 @@ const mockBankData: BankCardItem[] = [
     title: "Telecom Office",
     distance: "10 km away",
     status: "Queue : 3 Ahead ",
-    isFavorite: false,
+    isFavorite: true,
   },
 ];
 
@@ -133,6 +133,7 @@ const Search = () => {
                 router.navigate({
                   pathname:
                     "/appFlow/(userDrawer)/(userTabs)/home/withOutTabs/branchDetails",
+                    params: { title: item.title, favorite: item.isFavorite?"true":"false" },
                 });
               }}
               item={item}

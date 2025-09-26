@@ -3,16 +3,17 @@ import * as ImagePicker from "expo-image-picker";
 import { Alert, Linking } from "react-native";
 import { FlashAlert } from "../../components/flashMessage";
 
+import { Platform } from "react-native";
+
 export const pickImageFromLibrary = async (
-  allowsMultipleSelection = true,
+  allowsMultipleSelection = false, // safer default for iOS
   allowsEditing = false,
-  mediaTypes =  ['images'],
+  mediaTypes = ImagePicker.MediaTypeOptions.Images,
   aspect = [4, 3],
   quality = 1
 ) => {
   try {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    // console.log("status", status);
     if (status !== "granted") {
       FlashAlert(
         "E",
@@ -23,25 +24,25 @@ export const pickImageFromLibrary = async (
     }
 
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: mediaTypes,
-      allowsEditing: allowsEditing,
-      aspect: aspect,
-      quality: quality,
-      allowsMultipleSelection: allowsMultipleSelection,
+      mediaTypes,
+      allowsEditing,
+      aspect,
+      quality,
+      allowsMultipleSelection: Platform.OS === "ios" ? allowsMultipleSelection : false, // prevent Android crash
     });
-
 
     if (result.canceled) {
       return null;
     }
-    // console.log("results", result);
-    const images = result?.assets?.map((image) => image.uri);
-    // console.log("results", images);
+
+    const images = result.assets?.map((image) => image.uri);
     return images;
   } catch (error) {
-    console.log("error", error);
+    console.log("Image Picker Error:", error);
+    return null;
   }
 };
+
 
 export const fromatDOBForInputField = (date) => {
   const cleaned = date?.replace(/\D/g, "");

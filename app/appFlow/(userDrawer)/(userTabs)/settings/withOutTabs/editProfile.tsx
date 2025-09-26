@@ -9,6 +9,7 @@ import {
 import InputField from "@/components/inputField";
 import { FontFamily } from "@/constants/Fonts";
 import {
+  appImages,
   handleNameCheck,
   pickImageFromLibrary,
   useOrientation,
@@ -59,6 +60,12 @@ const EditProfile = () => {
     Keyboard.dismiss();
     if (!handleNameCheck(name, errors, setErrors, true)) return;
     setShowModal(true);
+    setTimeout(() => {
+      setShowModal(false);
+      setTimeout(() => {
+        router.back();
+      }, 200);
+    }, 1000);
   }, [errors, setErrors, dispatch]);
 
   const handleUploadImage = useCallback(async () => {
@@ -115,6 +122,7 @@ const EditProfile = () => {
           />
 
           <InputField
+             leftIcon={appImages.editProfileIcon}
             colors={colors}
             title={"Name"}
             value={name}
@@ -127,10 +135,11 @@ const EditProfile = () => {
             errorText={errors?.name}
           />
           <InputField
+            leftIcon={appImages.address}
             colors={colors}
-            title={"Age"}
+            title={"Address"}
             value={age}
-            placeholder="DD/MM/YYYY"
+            placeholder="Add your address"
             keyboardType="default"
             onChangeText={(text) => {
               setAge(text);
@@ -142,7 +151,7 @@ const EditProfile = () => {
       <AppModal
         visible={showModal}
         onClose={() => {
-          setShowModal(false), router.back();
+          // setShowModal(false), router.back();
         }}
         title="Profile Updated"
         message="Sed dignissim nisl a vehicula fringilla. Nulla faucibus dui tellus, ut dignissim"
@@ -165,6 +174,7 @@ const createStyles = (
   StyleSheet.create({
     spaceBeweenInputs: {
       rowGap: wp(4),
+        paddingBottom:wp(70)
     },
     genderLabel: {
       fontSize: responsiveFontSize(2),

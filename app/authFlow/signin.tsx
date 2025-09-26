@@ -131,7 +131,7 @@ const Signin = () => {
             value={phone}
             leftIcon={appImages?.phone}
             placeholder="Enter your phone number"
-            keyboardType="default"
+            keyboardType="phone-pad"
             onChangeText={(text) => {
               setPhone(text);
               handlePhoneCheck(text, errors, setErrors);
